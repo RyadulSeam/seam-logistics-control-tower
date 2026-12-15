@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="ashStudio" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef1f6"/>
+      <stop offset="48%" stop-color="#dce2ec"/>
+      <stop offset="100%" stop-color="#c3ccd9"/>
+    </linearGradient>
+    <radialGradient id="studioKeyLight" cx="35%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#979dac" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="navyChassis" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#001233"/>
+      <stop offset="50%" stop-color="#001c4d"/>
+      <stop offset="100%" stop-color="#002855"/>
+    </linearGradient>
+    <linearGradient id="navyRail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001f54"/>
+      <stop offset="65%" stop-color="#001845"/>
+      <stop offset="100%" stop-color="#00102e"/>
+    </linearGradient>
+    <linearGradient id="royal3d" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#197be0"/>
+      <stop offset="45%" stop-color="#0466c8"/>
+      <stop offset="100%" stop-color="#023e7d"/>
+    </linearGradient>
+    <linearGradient id="cardBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f5f7fb"/>
+      <stop offset="100%" stop-color="#e8edf5"/>
+    </linearGradient>
+    <linearGradient id="cardHeaderBand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9fc"/>
+      <stop offset="100%" stop-color="#eaeff7"/>
+    </linearGradient>
+    <linearGradient id="heroMonolith" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002e63"/>
+      <stop offset="55%" stop-color="#001a47"/>
+      <stop offset="100%" stop-color="#00102b"/>
+    </linearGradient>
+    <linearGradient id="iconPod" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce4f0"/>
+    </linearGradient>
+    <pattern id="microGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#7d8597" fill-opacity="0.24"/>
+    </pattern>
+    <filter id="card3dShadow" x="-10%" y="-10%" width="125%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#33415c" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#001233" flood-opacity="0.12"/>
+    </filter>
+    <filter id="dockShadow" x="-12%" y="-12%" width="130%" height="135%">
+      <feDropShadow dx="4" dy="10" stdDeviation="12" flood-color="#001233" flood-opacity="0.32"/>
+    </filter>
+    <filter id="royalGlow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0466c8" flood-opacity="0.52"/>
+    </filter>
+    <filter id="medallionShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#33415c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#ashStudio)"/>
+  <rect width="1920" height="1080" fill="url(#studioKeyLight)"/>
+  <rect width="1920" height="1080" fill="url(#microGrid)"/>
+  <circle cx="1680" cy="240" r="340" fill="none" stroke="#0466c8" stroke-width="1" stroke-opacity="0.09" stroke-dasharray="6 8"/>
+
+  <!-- Left 3D Rail -->
+  <g filter="url(#dockShadow)">
+    <rect x="18" y="18" width="92" height="1044" rx="24" fill="url(#navyRail)"/>
+    <rect x="18.75" y="18.75" width="90.5" height="1042.5" rx="23.25" fill="none" stroke="#33415c" stroke-width="1.5"/>
+    <line x1="36" y1="19" x2="92" y2="19" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  </g>
+  <g filter="url(#royalGlow)">
+    <rect x="37" y="34" width="54" height="54" rx="15" fill="url(#royal3d)"/>
+    <rect x="37.75" y="34.75" width="52.5" height="52.5" rx="14.25" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <path d="M64 45 L79 53 L79 69 L64 77 L49 69 L49 53 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M49 53 L64 61 L79 53 M64 61 L64 77" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="34" y1="108" x2="94" y2="108" stroke="#33415c" stroke-width="1"/>
+
+  <!-- Nav 1: EXEC -->
+  <rect x="28" y="128" width="72" height="68" rx="16" fill="#001e4a" stroke="#33415c" stroke-width="1"/>
+  <rect x="54" y="143" width="8" height="8" rx="1.5" fill="#979dac"/>
+  <rect x="65" y="143" width="8" height="8" rx="1.5" fill="#979dac" fill-opacity="0.7"/>
+  <rect x="54" y="154" width="8" height="8" rx="1.5" fill="#979dac" fill-opacity="0.7"/>
+  <rect x="65" y="154" width="8" height="8" rx="1.5" fill="#979dac" fill-opacity="0.5"/>
+  <text x="64" y="182" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" text-anchor="middle">EXEC</text>
+
+  <!-- Nav 2: HUBS (Active 3D Pop) -->
+  <g filter="url(#royalGlow)">
+    <rect x="28" y="214" width="72" height="68" rx="16" fill="#001233"/>
+    <rect x="28" y="210" width="72" height="68" rx="16" fill="url(#royal3d)"/>
+    <rect x="28.75" y="210.75" width="70.5" height="66.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.2"/>
+  </g>
+  <rect x="18" y="224" width="4" height="40" rx="2" fill="#ffffff"/>
+  <path d="M64 224 C58.5 224 54 228.5 54 234 C54 241 64 249 64 249 C64 249 74 241 74 234 C74 228.5 69.5 224 64 224 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="64" cy="234" r="3" fill="#ffffff"/>
+  <text x="64" y="264" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" text-anchor="middle">HUBS</text>
+
+  <!-- Nav 3: FLEET -->
+  <rect x="28" y="296" width="72" height="68" rx="16" fill="#001e4a" stroke="#33415c" stroke-width="1"/>
+  <rect x="50" y="313" width="18" height="13" rx="2" fill="none" stroke="#979dac" stroke-width="1.8"/>
+  <path d="M68 317 L75 317 L78 322 L78 326 L68 326 Z" fill="none" stroke="#979dac" stroke-width="1.8"/>
+  <circle cx="56" cy="329" r="2.5" fill="#979dac"/>
+  <circle cx="73" cy="329" r="2.5" fill="#979dac"/>
+  <text x="64" y="350" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" text-anchor="middle">FLEET</text>
+
+  <!-- Nav 4: DRIVERS -->
+  <rect x="28" y="380" width="72" height="68" rx="16" fill="#001e4a" stroke="#33415c" stroke-width="1"/>
+  <circle cx="64" cy="401" r="5" fill="none" stroke="#979dac" stroke-width="1.8"/>
+  <path d="M53 417 C53 411 58 408 64 408 C70 408 75 411 75 417" fill="none" stroke="#979dac" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="64" y="434" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" text-anchor="middle">DRIVERS</text>
+
+  <rect x="28" y="962" width="72" height="80" rx="16" fill="#002855" stroke="#0466c8" stroke-width="1.5"/>
+  <path d="M64 976 L66.5 983.5 L74 986 L66.5 988.5 L64 996 L61.5 988.5 L54 986 L61.5 983.5 Z" fill="#0466c8"/>
+  <text x="64" y="1014" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">3D + AI</text>
+  <text x="64" y="1028" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="600" text-anchor="middle">COPILOT</text>
+
+  <!-- Top Header -->
+  <g filter="url(#dockShadow)">
+    <rect x="128" y="21" width="1774" height="78" rx="20" fill="#000c22"/>
+    <rect x="128" y="18" width="1774" height="78" rx="20" fill="url(#navyChassis)"/>
+    <rect x="128.75" y="18.75" width="1772.5" height="76.5" rx="19.25" fill="none" stroke="#33415c" stroke-width="1.2"/>
+    <line x1="150" y1="19" x2="1880" y2="19" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+    <rect x="148" y="93" width="1734" height="3" rx="1.5" fill="url(#royal3d)"/>
+  </g>
+  <text x="158" y="51" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2">SEAM ANALYTICS</text>
+  <rect x="394" y="34" width="1.5" height="24" fill="#33415c"/>
+  <text x="412" y="50" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">US LOGISTICS CONTROL TOWER</text>
+  <rect x="158" y="62" width="262" height="20" rx="10" fill="#001233" stroke="#0466c8" stroke-width="1"/>
+  <circle cx="172" cy="72" r="3.5" fill="#0466c8"/>
+  <text x="183" y="76" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">02 // HUB BOTTLENECK &amp; CAPACITY</text>
+
+  <rect x="1080" y="29" width="260" height="54" rx="12" fill="#00102b" stroke="#33415c" stroke-width="1"/>
+  <text x="1096" y="46" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">DATE PERIOD</text>
+  <rect x="1354" y="29" width="260" height="54" rx="12" fill="#00102b" stroke="#33415c" stroke-width="1"/>
+  <text x="1370" y="46" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">VEHICLE TYPE</text>
+  <rect x="1628" y="29" width="254" height="54" rx="12" fill="#00102b" stroke="#33415c" stroke-width="1"/>
+  <text x="1644" y="46" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">ORDER STATUS</text>
+
+  <!-- 4 x 3D KPI Cards -->
+  <g filter="url(#card3dShadow)">
+    <rect x="128" y="124" width="430" height="142" rx="18" fill="#000d24"/>
+    <rect x="128" y="118" width="430" height="142" rx="18" fill="url(#heroMonolith)"/>
+    <rect x="128.75" y="118.75" width="428.5" height="140.5" rx="17.25" fill="none" stroke="#0466c8" stroke-opacity="0.65" stroke-width="1.2"/>
+    <rect x="150" y="118" width="386" height="4" rx="2" fill="url(#royal3d)"/>
+    <circle cx="518" cy="152" r="20" fill="#0466c8" fill-opacity="0.24" stroke="#0466c8" stroke-width="1.4"/>
+    <circle cx="518" cy="152" r="6" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="518" cy="152" r="2" fill="#FFFFFF"/>
+    <text x="150" y="146" fill="#979dac" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">ACTIVE TEXAS HUBS</text>
+    <text x="150" y="246" fill="#5c677d" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">REGIONAL DISTRIBUTION NODES</text>
+  </g>
+
+  <g filter="url(#card3dShadow)">
+    <rect x="576" y="124" width="430" height="142" rx="18" fill="#8b95a7"/>
+    <rect x="576" y="118" width="430" height="142" rx="18" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="576" y="132" width="6" height="114" rx="3" fill="url(#royal3d)"/>
+    <circle cx="966" cy="152" r="20" fill="url(#iconPod)" stroke="#c5cedb" stroke-width="1" filter="url(#medallionShadow)"/>
+    <path d="M958 158 L958 148 L966 143 L974 148 L974 158 Z" fill="none" stroke="#0466c8" stroke-width="2"/>
+    <text x="600" y="146" fill="#33415c" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">TOTAL HUB CAPACITY</text>
+    <text x="600" y="246" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">COMBINED RATED THROUGHPUT</text>
+  </g>
+
+  <g filter="url(#card3dShadow)">
+    <rect x="1024" y="124" width="430" height="142" rx="18" fill="#8b95a7"/>
+    <rect x="1024" y="118" width="430" height="142" rx="18" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="1024" y="132" width="6" height="114" rx="3" fill="#0353a4"/>
+    <circle cx="1414" cy="152" r="20" fill="url(#iconPod)" stroke="#c5cedb" stroke-width="1" filter="url(#medallionShadow)"/>
+    <circle cx="1414" cy="152" r="8" fill="none" stroke="#0353a4" stroke-width="2"/>
+    <path d="M1414 147 L1414 152 L1418 154" fill="none" stroke="#0353a4" stroke-width="2" stroke-linecap="round"/>
+    <text x="1048" y="146" fill="#33415c" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">AVG HUB PROCESSING (HRS)</text>
+    <text x="1048" y="246" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">WAREHOUSE DOCK TURNAROUND</text>
+  </g>
+
+  <g filter="url(#card3dShadow)">
+    <rect x="1472" y="124" width="430" height="142" rx="18" fill="#8b95a7"/>
+    <rect x="1472" y="118" width="430" height="142" rx="18" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="1472" y="132" width="6" height="114" rx="3" fill="#5c677d"/>
+    <circle cx="1862" cy="152" r="20" fill="url(#iconPod)" stroke="#c5cedb" stroke-width="1" filter="url(#medallionShadow)"/>
+    <path d="M1854 157 L1860 151 L1864 154 L1870 146" fill="none" stroke="#002855" stroke-width="2" stroke-linecap="round"/>
+    <text x="1496" y="146" fill="#33415c" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">HUB UTILIZATION %</text>
+    <text x="1496" y="246" fill="#7d8597" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">DAILY LOAD VS CAPACITY</text>
+  </g>
+
+  <!-- Left Tall 3D Geo Map -->
+  <g filter="url(#card3dShadow)">
+    <rect x="128" y="288" width="840" height="774" rx="20" fill="#8b95a7"/>
+    <rect x="128" y="282" width="840" height="774" rx="20" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M128 302 Q128 282 148 282 L948 282 Q968 282 968 302 L968 332 L128 332 Z" fill="url(#cardHeaderBand)"/>
+    <line x1="128" y1="332" x2="968" y2="332" stroke="#d5dde8" stroke-width="1.2"/>
+    <rect x="148" y="298" width="5" height="18" rx="2.5" fill="url(#royal3d)"/>
+    <text x="164" y="312" fill="#001845" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">TEXAS 6-HUB GEO-BOTTLENECK MAP</text>
+    <rect x="836" y="295" width="112" height="24" rx="12" fill="#e1e8f3" stroke="#b9c6da" stroke-width="1"/>
+    <text x="892" y="311" fill="#0353a4" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">GEO NETWORK</text>
+    <rect x="144" y="346" width="808" height="694" rx="12" fill="#fbfcfe" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <!-- Right Top 3D Card -->
+  <g filter="url(#card3dShadow)">
+    <rect x="988" y="288" width="914" height="376" rx="20" fill="#8b95a7"/>
+    <rect x="988" y="282" width="914" height="376" rx="20" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M988 302 Q988 282 1008 282 L1882 282 Q1902 282 1902 302 L1902 332 L988 332 Z" fill="url(#cardHeaderBand)"/>
+    <line x1="988" y1="332" x2="1902" y2="332" stroke="#d5dde8" stroke-width="1.2"/>
+    <rect x="1008" y="298" width="5" height="18" rx="2.5" fill="#0353a4"/>
+    <text x="1024" y="312" fill="#001845" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">ORDER VOLUME VS RATED HUB CAPACITY</text>
+    <rect x="1770" y="295" width="112" height="24" rx="12" fill="#e1e8f3" stroke="#b9c6da" stroke-width="1"/>
+    <text x="1826" y="311" fill="#0353a4" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">CAPACITY</text>
+    <rect x="1004" y="346" width="882" height="296" rx="12" fill="#fbfcfe" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <!-- Right Bottom 3D Card -->
+  <g filter="url(#card3dShadow)">
+    <rect x="988" y="686" width="914" height="376" rx="20" fill="#8b95a7"/>
+    <rect x="988" y="680" width="914" height="376" rx="20" fill="url(#cardBody)" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M988 700 Q988 680 1008 680 L1882 680 Q1902 680 1902 700 L1902 730 L988 730 Z" fill="url(#cardHeaderBand)"/>
+    <line x1="988" y1="730" x2="1902" y2="730" stroke="#d5dde8" stroke-width="1.2"/>
+    <rect x="1008" y="696" width="5" height="18" rx="2.5" fill="#002855"/>
+    <text x="1024" y="710" fill="#001845" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">PROCESSING TIME &amp; DELAY % BY VEHICLE TYPE</text>
+    <rect x="1770" y="693" width="112" height="24" rx="12" fill="#e1e8f3" stroke="#b9c6da" stroke-width="1"/>
+    <text x="1826" y="709" fill="#002855" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">BOTTLENECK</text>
+    <rect x="1004" y="744" width="882" height="296" rx="12" fill="#fbfcfe" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+</svg>

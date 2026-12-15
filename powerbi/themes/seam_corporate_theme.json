@@ -1,0 +1,123 @@
+{
+  "name": "Seam Analytics 3D Ash v2",
+  "dataColors": [
+    "#0466c8",
+    "#0353a4",
+    "#002855",
+    "#5c677d",
+    "#023e7d",
+    "#7d8597",
+    "#33415c",
+    "#979dac",
+    "#001845",
+    "#001233"
+  ],
+  "background": "#dce2ec",
+  "foreground": "#001233",
+  "tableAccent": "#0466c8",
+  "good": "#0466c8",
+  "neutral": "#5c677d",
+  "bad": "#001845",
+  "maximum": "#0466c8",
+  "center": "#5c677d",
+  "minimum": "#979dac",
+  "textClasses": {
+    "callout": {
+      "fontFace": "DIN",
+      "fontSize": 32,
+      "color": "#001233"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#001845"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#33415c"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5c677d"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 100 }],
+        "border": [{ "show": false }],
+        "title": [{ "show": false }],
+        "visualHeader": [{
+          "background": { "solid": { "color": "#f5f7fb" } },
+          "border": { "solid": { "color": "#c5cedb" } },
+          "foreground": { "solid": { "color": "#002855" } }
+        }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#dce2ec" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#001233" } }, "fontFamily": "DIN", "fontSize": 32 }],
+        "categoryLabels": [{ "show": false }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": false }],
+        "items": [{
+          "fontColor": { "solid": { "color": "#FFFFFF" } },
+          "background": { "solid": { "color": "#00102b" } }
+        }],
+        "selection": [{
+          "selectAllCheckboxEnabled": true
+        }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{
+          "fontColor": { "solid": { "color": "#FFFFFF" } },
+          "backColor": { "solid": { "color": "#001845" } },
+          "fontFamily": "Segoe UI Semibold",
+          "fontSize": 10
+        }],
+        "values": [{
+          "fontColorPrimary": { "solid": { "color": "#001233" } },
+          "backColorPrimary": { "solid": { "color": "#fbfcfe" } },
+          "fontColorSecondary": { "solid": { "color": "#001845" } },
+          "backColorSecondary": { "solid": { "color": "#f1f4f9" } }
+        }],
+        "grid": [{
+          "gridVertical": false,
+          "gridHorizontal": true,
+          "gridHorizontalColor": { "solid": { "color": "#dce2ec" } },
+          "outlineColor": { "solid": { "color": "#0466c8" } }
+        }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{
+          "fontColor": { "solid": { "color": "#FFFFFF" } },
+          "backColor": { "solid": { "color": "#001845" } }
+        }],
+        "grid": [{
+          "gridVertical": false,
+          "gridHorizontal": true,
+          "gridHorizontalColor": { "solid": { "color": "#dce2ec" } }
+        }]
+      }
+    },
+    "qnaVisual": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#00102b" } }, "transparency": 0 }]
+      }
+    }
+  }
+}
