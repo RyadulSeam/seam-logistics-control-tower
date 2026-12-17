@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220">
+  <defs>
+    <linearGradient id="ttBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002359"/>
+      <stop offset="55%" stop-color="#00163d"/>
+      <stop offset="100%" stop-color="#000e29"/>
+    </linearGradient>
+    <linearGradient id="ttAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2286eb"/>
+      <stop offset="100%" stop-color="#0466c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="14" fill="url(#ttBg)"/>
+  <rect x="0.75" y="0.75" width="358.5" height="218.5" rx="13.25" fill="none" stroke="#0466c8" stroke-opacity="0.75" stroke-width="1.5"/>
+  <rect x="16" y="0" width="328" height="4" rx="2" fill="url(#ttAccent)"/>
+  <line x1="14" y1="42" x2="346" y2="42" stroke="#33415c" stroke-width="1"/>
+  <rect x="14" y="50" width="332" height="54" rx="10" fill="#002855" fill-opacity="0.5" stroke="#33415c" stroke-width="1"/>
+  <rect x="14" y="112" width="332" height="96" rx="10" fill="#00102b" fill-opacity="0.75" stroke="#33415c" stroke-width="1"/>
+</svg>
