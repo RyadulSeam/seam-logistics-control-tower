@@ -8,6 +8,7 @@
 
 <br/>
 
+[![CI Pipeline](https://github.com/RyadulSeam/seam-logistics-control-tower/actions/workflows/ci.yml/badge.svg)](https://github.com/RyadulSeam/seam-logistics-control-tower/actions/workflows/ci.yml)
 [![Live 3D World](https://img.shields.io/badge/Live_3D_Twin-GitHub_Pages-0466c8?style=for-the-badge&logo=githubpages&logoColor=white)](https://ryadulseam.github.io/seam-logistics-control-tower/#3d)
 [![Seam AI Copilot](https://img.shields.io/badge/Seam_AI-Interactive_Copilot-001845?style=for-the-badge&logo=sparkles&logoColor=38BDF8)](https://ryadulseam.github.io/seam-logistics-control-tower/#ai)
 [![Power BI PBIP](https://img.shields.io/badge/Power_BI-PBIP_%2B_TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=001233)](powerbi/seam_logistics_control_tower.pbip)
