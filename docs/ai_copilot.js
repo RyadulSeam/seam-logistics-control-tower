@@ -5,21 +5,48 @@ const messagesEl = document.getElementById('ai-messages');
 const formEl = document.getElementById('ai-form');
 const inputEl = document.getElementById('ai-input');
 const sendBtn = document.getElementById('ai-send');
+let isThinking = false;
 
 document.getElementById('btn-clear-chat').addEventListener('click', () => {
+  if (isThinking) return;
   messagesEl.innerHTML = '';
   renderWelcome();
 });
 
 document.querySelectorAll('.prompt-chip').forEach((btn) => {
-  btn.addEventListener('click', () => submitQuery(btn.dataset.q));
+  btn.addEventListener('click', () => {
+    if (!isThinking) submitQuery(btn.dataset.q);
+  });
 });
 
-formEl.addEventListener('submit', (e) => {
-  e.preventDefault();
+// Note: Power BI's custom-visual iframe is sandboxed without `allow-forms`,
+// so native form submission is blocked before the `submit` event can fire.
+// We therefore trigger sending directly from the button click and Enter key.
+function handleSend() {
+  if (isThinking) return;
   const q = inputEl.value.trim();
-  if (q) submitQuery(q);
-});
+  if (!q) {
+    inputEl.focus();
+    return;
+  }
+  submitQuery(q);
+}
+
+if (sendBtn) sendBtn.addEventListener('click', handleSend);
+if (inputEl) {
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      handleSend();
+    }
+  });
+}
+if (formEl && formEl.tagName === 'FORM') {
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleSend();
+  });
+}
 
 async function initCopilot() {
   try {
@@ -50,17 +77,32 @@ function renderWelcome() {
 }
 
 function submitQuery(query) {
+  const q = String(query || '').trim();
+  if (!q || isThinking) return;
+  isThinking = true;
   inputEl.value = '';
-  appendUserMessage(query);
+  appendUserMessage(q);
   sendBtn.disabled = true;
   sendBtn.textContent = 'Thinking...';
 
   setTimeout(() => {
-    const reply = analyzeQuery(query, telemetryData);
-    appendAIMessage(reply);
-    sendBtn.disabled = false;
-    sendBtn.textContent = 'Ask Seam AI ✦';
-  }, 180);
+    try {
+      const reply = analyzeQuery(q, telemetryData);
+      appendAIMessage(reply);
+    } catch (err) {
+      console.error('Seam AI analyzeQuery failed:', err);
+      appendAIMessage({
+        title: 'Seam AI Analyst',
+        html: '<p>I ran into a temporary issue while analyzing that question. Please try rephrasing it or ask about a Texas hub, vehicle, or driver.</p>',
+        chart: null
+      });
+    } finally {
+      isThinking = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Ask Seam AI ✦';
+      if (inputEl) inputEl.focus({ preventScroll: true });
+    }
+  }, 220);
 }
 
 function wantsNoChart(text) {

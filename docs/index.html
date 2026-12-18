@@ -190,12 +190,12 @@
               <button id="btn-clear-chat" class="clear-btn" type="button">Clear Chat</button>
             </div>
 
-            <div id="ai-messages" class="ai-messages"></div>
+            <div id="ai-messages" class="ai-messages" role="log" aria-live="polite" aria-label="Seam AI conversation"></div>
 
-            <form id="ai-form" class="ai-input-bar">
-              <input id="ai-input" type="text" placeholder="Ask Seam AI (e.g. 'Tell me about FT-010', 'How is Austin Hub?', or 'No chart: best driver')..." autocomplete="off" />
-              <button id="ai-send" type="submit" class="send-btn">Ask Seam AI ✦</button>
-            </form>
+            <div id="ai-form" class="ai-input-bar" role="group" aria-label="Ask Seam AI">
+              <input id="ai-input" type="text" placeholder="Ask Seam AI (e.g. 'Tell me about FT-010', 'How is Austin Hub?', or 'No chart: best driver')..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Message Seam AI" />
+              <button id="ai-send" type="button" class="send-btn">Ask Seam AI ✦</button>
+            </div>
           </div>
         </div>
       </section>
