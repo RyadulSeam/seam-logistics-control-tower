@@ -1,0 +1,49 @@
+table hubs
+	lineageTag: 877d5d0f-70b2-44e8-a82f-5b0a17bf98f2
+
+	column hub_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c4f6b4e4-3872-4bc9-b182-292edd71380a
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hubname
+		dataType: string
+		lineageTag: 3d6c1b6e-6c98-465f-8c35-56401cab0581
+		summarizeBy: none
+		sourceColumn: hubname
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d651c77-20d8-4999-9ac7-b49dbcdccb0f
+		summarizeBy: none
+		sourceColumn: hub_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hub City' = SUBSTITUTE(SUBSTITUTE(hubs[hubname], " Main Hub", ""), " Hub", "") & ", Texas, USA"
+		lineageTag: c4fc15f6-12f8-4952-bcce-e11a8178a513
+		dataCategory: Place
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hubs = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\seam-logistics-control-tower\data\cleaned\hubs.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"hub_id", Int64.Type}, {"hubname", type text}, {"hub_capacity", Int64.Type}}),
+				  #"Filtered rows" = Table.SelectRows(#"Changed column type", each [hub_id] <> null and [hub_id] <> "")
+				in
+				  #"Filtered rows"
+
+	annotation PBI_ResultType = Table
+

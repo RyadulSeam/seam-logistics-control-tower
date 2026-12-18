@@ -1,0 +1,175 @@
+table orders
+	lineageTag: 1cac8ba4-6f48-401a-a678-e83b6e0124b5
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ecf5b11f-3556-45f4-85b9-7f5e5c5bfd40
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e98df87-c95e-4dfc-8a76-e7846ce6d85b
+		summarizeBy: none
+		sourceColumn: actual_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 450f8a8a-f979-4796-ac2b-9930ad63d45a
+			defaultHierarchy: LocalDateTable_c12f59bf-1649-44f1-8b9d-a0e8b2af9307.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delay_reason
+		dataType: string
+		lineageTag: ed535cb8-545b-4b6b-8c5d-9c3d8105abb9
+		summarizeBy: none
+		sourceColumn: delay_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e483e15-0b02-4c01-bd6f-8d3cdca17ea0
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_name
+		dataType: string
+		lineageTag: ed4f4a33-1c01-4055-b0ed-53be2a098926
+		summarizeBy: none
+		sourceColumn: hub_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delayed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f0b50823-b5b1-40d5-a896-2756a33ee6fc
+		summarizeBy: none
+		sourceColumn: is_delayed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 01c8436f-3f1e-4a63-a547-af8bad931802
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e79bbbea-31a1-4a63-958b-741c9cd64da7
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_status
+		dataType: string
+		lineageTag: ac47a2da-c858-434a-8950-af55c4fcf9a7
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_name
+		dataType: string
+		lineageTag: d34f7d0a-96d4-48f9-a534-5f9c9909d26a
+		summarizeBy: none
+		sourceColumn: vehicle_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type
+		dataType: string
+		lineageTag: 1ab871b4-1b60-4806-897f-bf9fd70447a0
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_satisfaction_score
+		dataType: int64
+		formatString: 0
+		lineageTag: fd38dd04-d871-4d98-8378-bd12f2e1428a
+		summarizeBy: sum
+		sourceColumn: customer_satisfaction_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_time_hours
+		dataType: double
+		lineageTag: 86098ad9-3eb7-4c02-9b78-f9c69f2b7936
+		summarizeBy: sum
+		sourceColumn: delivery_time_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hub_processing_time_hours
+		dataType: double
+		lineageTag: 0be11cdc-070b-4720-bb71-5d5fca499a93
+		summarizeBy: sum
+		sourceColumn: hub_processing_time_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Speed Tier' =
+			
+			SWITCH(
+			    TRUE(),
+			    orders[order_status] = "Cancelled", "Cancelled",
+			    orders[delivery_time_hours] <= 12, "1. Express (≤12h)",
+			    orders[delivery_time_hours] <= 24, "2. Next-Day (12-24h)",
+			    orders[delivery_time_hours] <= 48, "3. Standard (24-48h)",
+			    "4. Delayed (>48h)"
+			)
+		lineageTag: d4f830aa-673b-4cc3-bee8-f9768387bec3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Driver = RELATED(drivers[drivername])
+		lineageTag: 36558d08-4e31-49ce-8783-e07562aa705f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vehicle Model' = RELATED(vehicles[vehicle_model])
+		lineageTag: 9860c145-4e9b-4e15-8ab9-d7e2de285e7a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\seam-logistics-control-tower\data\cleaned\orders.csv"), [Delimiter = ",", Columns = 14, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"order_id", Int64.Type}, {"actual_delivery_date", type date}, {"delay_reason", type text}, {"driver_id", Int64.Type}, {"hub_name", type text}, {"is_delayed", type logical}, {"is_on_time", type logical}, {"order_date", type date}, {"order_status", type text}, {"vehicle_name", type text}, {"vehicle_type", type text}, {"customer_satisfaction_score", Int64.Type}, {"delivery_time_hours", type number}, {"hub_processing_time_hours", type number}}),
+				  #"Replaced errors" = Table.ReplaceErrorValues(#"Changed column type", {{"actual_delivery_date", null}})
+				in
+				  #"Replaced errors"
+
+	annotation PBI_ResultType = Table
+

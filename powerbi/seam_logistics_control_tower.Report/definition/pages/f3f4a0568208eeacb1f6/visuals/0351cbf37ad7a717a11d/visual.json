@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "0351cbf37ad7a717a11d",
+  "position": {
+    "x": 1012.0821114369501,
+    "y": 740.4105571847507,
+    "z": 2007,
+    "height": 313.90029325513194,
+    "width": 869.91202346041052,
+    "tabOrder": 2007
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hubs"
+                    }
+                  },
+                  "Property": "hubname"
+                }
+              },
+              "queryRef": "hubs.hubname",
+              "nativeQueryRef": "hubname"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "orders"
+                    }
+                  },
+                  "Property": "vehicle_type"
+                }
+              },
+              "queryRef": "orders.vehicle_type",
+              "nativeQueryRef": "vehicle_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Delay Rate %"
+                }
+              },
+              "queryRef": "_Measures.Delay Rate %",
+              "nativeQueryRef": "Delay Rate %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Hub Processing Hours"
+                }
+              },
+              "queryRef": "_Measures.Avg Hub Processing Hours",
+              "nativeQueryRef": "Avg Hub Processing Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Orders"
+                }
+              },
+              "queryRef": "_Measures.Total Orders",
+              "nativeQueryRef": "Total Orders"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hubs"
+                  }
+                },
+                "Property": "hubname"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\"name\": \"dataset\"},\n  \"transform\": [\n    {\"filter\": \"datum.vehicle_type == ''Truck'' || datum.vehicle_type == ''Van''\"},\n    {\"calculate\": \"replace(replace(datum.hubname, '' Main Hub'', ''''), '' Hub'', '''')\", \"as\": \"hub_short\"},\n    {\"calculate\": \"format(datum[''Delay Rate %''], ''.1%'')\", \"as\": \"delay_txt\"}\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"top\": 14, \"right\": 46, \"bottom\": 10, \"left\": 10},\n  \"config\": {\n    \"background\": \"transparent\",\n    \"view\": {\"stroke\": null},\n    \"font\": \"Segoe UI\",\n    \"axis\": {\n      \"domain\": false,\n      \"ticks\": false,\n      \"labelColor\": \"#001233\",\n      \"labelFontSize\": 13,\n      \"labelFontWeight\": 700,\n      \"title\": null\n    }\n  },\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"hub_short\",\n      \"type\": \"nominal\",\n      \"sort\": {\"field\": \"Total Orders\", \"order\": \"descending\"},\n      \"axis\": {\"labelPadding\": 14}\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"height\": 13,\n        \"cornerRadiusTopRight\": 6,\n        \"cornerRadiusBottomRight\": 6\n      },\n      \"encoding\": {\n        \"yOffset\": {\"field\": \"vehicle_type\"},\n        \"x\": {\n          \"field\": \"Delay Rate %\",\n          \"type\": \"quantitative\",\n          \"scale\": {\"domain\": [0, 0.28]},\n          \"axis\": null\n        },\n        \"color\": {\n          \"field\": \"vehicle_type\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Truck\", \"Van\"],\n            \"range\": [\"#001845\", \"#0466c8\"]\n          },\n          \"legend\": {\n            \"orient\": \"top-right\",\n            \"title\": null,\n            \"labelColor\": \"#001233\",\n            \"labelFontSize\": 11.5,\n            \"labelFontWeight\": 700,\n            \"symbolType\": \"square\",\n            \"offset\": 4\n          }\n        },\n        \"opacity\": {\n          \"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.35},\n          \"value\": 1\n        },\n        \"tooltip\": {\"field\": \"hubname\", \"type\": \"nominal\"}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"dx\": 8,\n        \"fontSize\": 11,\n        \"fontWeight\": 700\n      },\n      \"encoding\": {\n        \"yOffset\": {\"field\": \"vehicle_type\"},\n        \"x\": {\n          \"field\": \"Delay Rate %\",\n          \"type\": \"quantitative\",\n          \"scale\": {\"domain\": [0, 0.28]}\n        },\n        \"text\": {\"field\": \"delay_txt\"},\n        \"color\": {\n          \"field\": \"vehicle_type\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\"Truck\", \"Van\"],\n            \"range\": [\"#001845\", \"#0466c8\"]\n          }\n        },\n        \"opacity\": {\n          \"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.35},\n          \"value\": 1\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "284D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "838D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3c0c5cc0aa4f133d5c42'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "0bf3ca300020c437b034",
+  "displayName": "TT_VehicleUnit",
+  "displayOption": "ActualSize",
+  "height": 240,
+  "width": 370,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7fa55db928b403d1aa14",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vehicles"
+              }
+            },
+            "Property": "vehicle_code"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "907e16ec750d06d60131",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "ab51af6f7030bd9b8297",
+        "boundFilter": "7fa55db928b403d1aa14",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vehicles"
+              }
+            },
+            "Property": "vehicle_code"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#001233'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

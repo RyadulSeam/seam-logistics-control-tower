@@ -1,0 +1,36 @@
+relationship ce8ea6b4-f484-44e6-a9a5-7f242afcfce6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: drivers.hire_date
+	toColumn: LocalDateTable_ec0611fc-6a52-45aa-ae15-9afbc96dd762.Date
+
+relationship AutoDetected_2cbfeac4-b28e-41c2-9d3a-0693dc757195
+	fromColumn: orders.hub_name
+	toColumn: hubs.hubname
+
+relationship AutoDetected_7f539f9c-91d0-41f9-aeb3-6f2d6466c0ef
+	fromColumn: orders.vehicle_name
+	toColumn: vehicles.vehicle_code
+
+relationship 450f8a8a-f979-4796-ac2b-9930ad63d45a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.actual_delivery_date
+	toColumn: LocalDateTable_c12f59bf-1649-44f1-8b9d-a0e8b2af9307.Date
+
+relationship 0573cf72-873e-403f-a4c8-c3deda3ad604
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vehicles.purchase_date
+	toColumn: LocalDateTable_d0efdc75-9f49-425f-a7e4-366a6a5f29c6.Date
+
+relationship 45c35c78-5e5b-492e-afb0-99b1f88e579e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Date
+	toColumn: LocalDateTable_d76b4130-8983-4eff-888a-c477234e40da.Date
+
+relationship 013762f7-859b-8afc-fa49-1a75020f4904
+	fromColumn: orders.order_date
+	toColumn: Dim_Date.Date
+
+relationship ad16441b-4427-bb67-b1c5-425d6ced601d
+	fromColumn: orders.driver_id
+	toColumn: drivers.driverid
+

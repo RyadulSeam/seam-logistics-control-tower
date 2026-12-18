@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "seam_logistics_control_tower"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51ca5a4e-8172-4e25-80db-4d03d69436b9"
+  }
+}

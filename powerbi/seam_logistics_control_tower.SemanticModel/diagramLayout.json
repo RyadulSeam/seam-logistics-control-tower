@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 767,
+            "y": 59
+          },
+          "nodeIndex": "drivers",
+          "nodeLineageTag": "d52071d5-58cc-45a0-91fc-d3f0b1f33d45",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 97,
+            "y": 464
+          },
+          "nodeIndex": "hubs",
+          "nodeLineageTag": "877d5d0f-70b2-44e8-a82f-5b0a17bf98f2",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 469,
+            "y": 345
+          },
+          "nodeIndex": "orders",
+          "nodeLineageTag": "1cac8ba4-6f48-401a-a678-e83b6e0124b5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 921,
+            "y": 460
+          },
+          "nodeIndex": "vehicles",
+          "nodeLineageTag": "516252e4-cb64-493c-b0a4-a0d19f3b94d3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 143,
+            "y": 144
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "fc9194d4-0d90-4592-9320-d8f2fea4aeb7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 461,
+            "y": 79
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "5d2c522b-255c-4feb-8f94-d8507943feeb",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

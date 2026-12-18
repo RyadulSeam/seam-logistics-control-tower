@@ -1,0 +1,88 @@
+table drivers
+	lineageTag: d52071d5-58cc-45a0-91fc-d3f0b1f33d45
+
+	column driverid
+		dataType: int64
+		formatString: 0
+		lineageTag: 782020bf-a904-48f6-9253-339e8e151194
+		summarizeBy: none
+		sourceColumn: driverid
+
+		annotation SummarizationSetBy = Automatic
+
+	column drivername
+		dataType: string
+		lineageTag: 2ea17414-6e0f-4f49-9482-e3a5a8259507
+		summarizeBy: none
+		sourceColumn: drivername
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_type
+		dataType: string
+		lineageTag: b48351fc-4a11-4574-a817-ae8496824b32
+		summarizeBy: none
+		sourceColumn: employment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33219f02-a11e-4d3c-88ff-da31d0997016
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: ce8ea6b4-f484-44e6-a9a5-7f242afcfce6
+			defaultHierarchy: LocalDateTable_ec0611fc-6a52-45aa-ae15-9afbc96dd762.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column experience_years
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b57efcd-ad58-4b33-ad12-40d337bbaacf
+		summarizeBy: sum
+		sourceColumn: experience_years
+
+		annotation SummarizationSetBy = Automatic
+
+	column performance_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: db67625f-680a-4c1d-a046-1b337a324ec9
+		summarizeBy: sum
+		sourceColumn: performance_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Driver Tier' =
+			
+			SWITCH(
+			    TRUE(),
+			    drivers[performance_rating] >= 5, "Top Star",
+			    drivers[performance_rating] <= 2, "Coaching",
+			    "Standard"
+			)
+		lineageTag: 075999d3-80ab-4239-995f-10402e567198
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition drivers = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\seam-logistics-control-tower\data\cleaned\drivers.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"driverid", Int64.Type}, {"drivername", type text}, {"employment_type", type text}, {"hire_date", type date}, {"experience_years", Int64.Type}, {"performance_rating", Int64.Type}}),
+				  #"Filtered rows" = Table.SelectRows(#"Changed column type", each [driverid] <> null and [driverid] <> "")
+				in
+				  #"Filtered rows"
+
+	annotation PBI_ResultType = Table
+

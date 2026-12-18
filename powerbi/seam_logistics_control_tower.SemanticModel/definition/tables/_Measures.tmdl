@@ -1,0 +1,1737 @@
+table _Measures
+	lineageTag: 5d2c522b-255c-4feb-8f94-d8507943feeb
+
+	measure 'Total Orders' = COUNTROWS(orders)
+		formatString: #,0
+		displayFolder: KPI Measures
+		lineageTag: 11fb8166-feb6-4dce-a74b-5f02db9f9eb1
+
+		changedProperty = IsHidden
+
+	measure 'Delivered Orders' = CALCULATE([Total Orders], orders[order_status] = "Delivered")
+		formatString: 0
+		displayFolder: KPI Measures
+		lineageTag: c1c29158-3e3e-41ad-8716-f2266b4f7d38
+
+	measure 'On-Time Orders' = CALCULATE([Total Orders], orders[order_status] = "Delivered", orders[is_on_time] = TRUE())
+		formatString: 0
+		displayFolder: KPI Measures
+		lineageTag: a1b6b666-d7c1-456b-b7b3-5bfb939ef3e9
+
+	measure 'Delayed Orders' = CALCULATE([Total Orders], orders[order_status] = "Delivered", orders[is_delayed] = TRUE())
+		formatString: 0
+		displayFolder: KPI Measures
+		lineageTag: 549fe32c-b03d-425a-b0bd-906e9cc41f9e
+
+	measure 'OTD %' = DIVIDE([On-Time Orders], [Delivered Orders], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPI Measures
+		lineageTag: 5f95d0a3-4584-45f5-8344-2dc3001e2f33
+
+	measure 'Delay Rate %' = DIVIDE([Delayed Orders], [Delivered Orders], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPI Measures
+		lineageTag: ae80b697-6f2d-4e84-beac-351caac82fd1
+
+	measure 'Avg Delivery Hours' = AVERAGE(orders[delivery_time_hours])
+		formatString: 0.0
+		displayFolder: KPI Measures
+		lineageTag: cd8691b5-3812-4fe6-9801-d15fc64d524d
+
+	measure 'Avg Hub Processing Hours' = AVERAGE(orders[hub_processing_time_hours])
+		formatString: 0.00
+		displayFolder: KPI Measures
+		lineageTag: 9b6aab97-65f2-436c-8854-09ce43a26804
+
+	measure 'Avg CSAT Score' = AVERAGE(orders[customer_satisfaction_score])
+		formatString: 0.00
+		displayFolder: KPI Measures
+		lineageTag: b7dfa97b-e6dc-4f58-afae-0a276ddd5edd
+
+	measure _KPI_CSS =
+			
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:transparent;font-family:'Segoe UI',sans-serif;}
+			.skpi{width:100%;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:2px 10px 4px 10px;}
+			.skpi-top{display:flex;justify-content:space-between;align-items:center;}
+			.skpi-tl{display:flex;align-items:center;gap:6px;}
+			.pulse{width:7px;height:7px;border-radius:50%;background:#0466c8;box-shadow:0 0 6px #0466c8;}
+			.skpi-dark .pulse{background:#60a5fa;box-shadow:0 0 8px #60a5fa;}
+			.skpi-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#001845;}
+			.skpi-dark .skpi-title{color:#f8fafc;}
+			.skpi-tag{font-size:9.5px;font-weight:700;letter-spacing:0.6px;padding:3px 9px;border-radius:12px;background:#e8eef6;color:#023e7d;border:1px solid #cbd5e1;}
+			.skpi-dark .skpi-tag{background:linear-gradient(135deg,rgba(4,102,200,0.42),rgba(2,62,125,0.25));color:#ffffff;border:1px solid rgba(96,165,250,0.45);}
+			.skpi-mid{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 0 0;}
+			.skpi-val{font-family:'Bahnschrift','DIN','Segoe UI',sans-serif;font-size:46px;font-weight:600;line-height:0.95;color:#001233;letter-spacing:-0.8px;font-variant-numeric:tabular-nums;}
+			.skpi-dark .skpi-val{color:#ffffff;text-shadow:0 2px 10px rgba(4,102,200,0.35);}
+			.spark-box{position:relative;width:142px;height:50px;flex-shrink:0;}
+			.skpi-spark{width:100%;height:100%;display:block;overflow:visible;}
+			.h-ov{position:absolute;inset:0;display:flex;}
+			.h-col{flex:1;height:100%;cursor:crosshair;}
+			.h-col:hover{background:rgba(4,102,200,0.14);border-left:1.5px solid #0466c8;}
+			.skpi-dark .h-col:hover{background:rgba(96,165,250,0.16);border-left:1.5px solid #60a5fa;}
+			.h-tip{display:none;position:absolute;top:-20px;right:0;background:#001233;color:#ffffff;font-size:10px;padding:2px 8px;border-radius:6px;border:1px solid #0466c8;white-space:nowrap;z-index:99;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,0.35);}
+			.h-col:hover .h-tip{display:block;}
+			.skpi-bot{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+			.stat{background:#f1f5f9;border:1px solid #dce2ec;border-radius:8px;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;}
+			.skpi-dark .stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);}
+			.stat-lbl{font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#33415c;}
+			.skpi-dark .stat-lbl{color:#cbd5e1;}
+			.stat-val{font-size:12.5px;font-weight:700;color:#001233;display:flex;align-items:center;gap:4px;}
+			.skpi-dark .stat-val{color:#ffffff;}
+			.up-good{color:#059669;} .dn-bad{color:#dc2626;}
+			.skpi-dark .up-good{color:#34d399;} .skpi-dark .dn-bad{color:#fb7185;}
+			.neu{color:#94a3b8;}
+			</style>"
+		displayFolder: HTML KPI Measures
+		lineageTag: 220d1ca9-cae7-45fc-a79b-c87cd68055bd
+
+	measure 'HTML KPI 1 - OTD' =
+			
+			VAR CurrVal = [OTD %]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([OTD %], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([OTD %], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([OTD %], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([OTD %], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = CurrM - PrevM
+			VAR YoY = CurrY - PrevY
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM >= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY >= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([OTD %]))
+			VAR MinV = MINX(Tbl, [OTD %])
+			VAR MaxV = MAXX(Tbl, [OTD %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [OTD %])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([OTD %] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([OTD %], "0.0%") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi skpi-dark'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>On-Time Delivery</span></div><span class='skpi-tag'>SLA ≥ 92%</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.0%") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sg1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.75'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='rgba(255,255,255,0.16)' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sg1)'/>
+			        <polyline fill='none' stroke='#60a5fa' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(96,165,250,0.3)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: HTML KPI Measures
+		lineageTag: 20b44ace-6a08-4eca-bac7-decd958fc57a
+
+	measure 'HTML KPI 2 - Orders' =
+			
+			VAR CurrVal = [Total Orders]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Total Orders], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Total Orders], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Total Orders], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Total Orders], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = DIVIDE(CurrM - PrevM, PrevM)
+			VAR YoY = DIVIDE(CurrY - PrevY, PrevY)
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM >= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY >= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Total Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Total Orders], "#,##0") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Total Orders</span></div><span class='skpi-tag'>VOLUME</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sg2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sg2)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(4,102,200,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: HTML KPI Measures
+		lineageTag: 2727d65e-c42a-4dbd-a46e-79cca2862087
+
+	measure 'HTML KPI 3 - Avg Delivery' =
+			
+			VAR CurrVal = [Avg Delivery Hours]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Avg Delivery Hours], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Avg Delivery Hours], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Avg Delivery Hours], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Avg Delivery Hours], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = DIVIDE(CurrM - PrevM, PrevM)
+			VAR YoY = DIVIDE(CurrY - PrevY, PrevY)
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM <= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY <= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg Delivery Hours]))
+			VAR MinV = MINX(Tbl, [Avg Delivery Hours])
+			VAR MaxV = MAXX(Tbl, [Avg Delivery Hours])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg Delivery Hours])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg Delivery Hours] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg Delivery Hours], "0.0") & "h" RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Delivery Time</span></div><span class='skpi-tag'>HOURS</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.0") & "h</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sg3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0353a4' stop-opacity='0.35'/><stop offset='100%' stop-color='#0353a4' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sg3)'/>
+			        <polyline fill='none' stroke='#0353a4' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(3,83,164,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0353a4' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: HTML KPI Measures
+		lineageTag: 03156f56-82f7-43e4-a7c8-01866f8a5dc4
+
+	measure 'HTML KPI 4 - Delay Rate' =
+			
+			VAR CurrVal = [Delay Rate %]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Delay Rate %], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Delay Rate %], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Delay Rate %], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Delay Rate %], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = CurrM - PrevM
+			VAR YoY = CurrY - PrevY
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM <= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY <= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Delay Rate %]))
+			VAR MinV = MINX(Tbl, [Delay Rate %])
+			VAR MaxV = MAXX(Tbl, [Delay Rate %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Delay Rate %])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Delay Rate %] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Delay Rate %], "0.0%") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Delayed Orders %</span></div><span class='skpi-tag'>SLA RISK</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.0%") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sg4' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#33415c' stop-opacity='0.35'/><stop offset='100%' stop-color='#33415c' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sg4)'/>
+			        <polyline fill='none' stroke='#33415c' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(51,65,92,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#33415c' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: HTML KPI Measures
+		lineageTag: 17ced4d0-f424-4ed6-8432-e3e56d41dec8
+
+	measure 'HTML KPI 5 - CSAT' =
+			
+			VAR CurrVal = [Avg CSAT Score]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Avg CSAT Score], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Avg CSAT Score], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Avg CSAT Score], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Avg CSAT Score], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = DIVIDE(CurrM - PrevM, PrevM)
+			VAR YoY = DIVIDE(CurrY - PrevY, PrevY)
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM >= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY >= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg CSAT Score]))
+			VAR MinV = MINX(Tbl, [Avg CSAT Score])
+			VAR MaxV = MAXX(Tbl, [Avg CSAT Score])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg CSAT Score])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg CSAT Score] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg CSAT Score], "0.00") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Customer CSAT</span></div><span class='skpi-tag'>OUT OF 5.0</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.00") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sg5' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sg5)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(4,102,200,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: HTML KPI Measures
+		lineageTag: a8df120d-7b01-4194-a46c-a4d8c3bbd79d
+
+	measure 'HTML TT - Monthly' =
+			
+			VAR mName = SELECTEDVALUE(Dim_Date[Month], "Network Overview")
+			VAR ord = [Total Orders]
+			VAR otd = [OTD %]
+			VAR del = [Delayed Orders]
+			VAR csat = [Avg CSAT Score]
+			VAR TopHubs = TOPN(3, VALUES(hubs[hubname]), [Total Orders], DESC)
+			VAR MaxH = MAXX(TopHubs, [Total Orders])
+			VAR HubRows = CONCATENATEX(
+			    TopHubs,
+			    VAR hNm = SUBSTITUTE(hubs[hubname], " Hub", "")
+			    VAR hOr = [Total Orders]
+			    VAR hOtd = [OTD %]
+			    VAR pct = ROUND(DIVIDE(hOr, MaxH, 0) * 100, 0)
+			    RETURN
+			    "<div class='hb-r'><span class='hb-n'>" & hNm & "</span><div class='hb-t'><div class='hb-f' style='width:" & pct & "%'></div></div><span class='hb-v'>" & FORMAT(hOr, "#,##0") & " <b>(" & FORMAT(hOtd, "0.0%") & ")</b></span></div>",
+			    "",
+			    [Total Orders], DESC
+			)
+			VAR TopCauseTbl = TOPN(1, FILTER(VALUES(orders[delay_reason]), NOT ISBLANK(orders[delay_reason]) && orders[delay_reason] <> ""), [Delayed Orders], DESC)
+			VAR TopCause = MAXX(TopCauseTbl, orders[delay_reason])
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#001233;font-family:'Segoe UI',sans-serif;color:#fff;}
+			.tt{width:100%;height:100vh;padding:10px 12px;background:linear-gradient(145deg,#00245c,#001438,#000d24);border:1.5px solid #0466c8;border-top:4px solid #2286eb;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;}
+			.tt-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(151,157,172,0.22);padding-bottom:6px;}
+			.tt-m{font-size:15px;font-weight:700;color:#ffffff;letter-spacing:0.3px;}
+			.tt-b{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(4,102,200,0.3);border:1px solid #0466c8;color:#93c5fd;letter-spacing:0.6px;}
+			.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+			.kp{background:rgba(255,255,255,0.05);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:5px 6px;text-align:center;}
+			.kv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:15px;font-weight:700;color:#ffffff;line-height:1.1;}
+			.kl{font-size:8.5px;font-weight:700;color:#979dac;text-transform:uppercase;margin-top:2px;letter-spacing:0.5px;}
+			.hubs{background:rgba(0,12,34,0.65);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;}
+			.hb-tlt{font-size:8.5px;font-weight:700;color:#93c5fd;letter-spacing:0.8px;text-transform:uppercase;}
+			.hb-r{display:grid;grid-template-columns:72px 1fr 78px;align-items:center;gap:6px;}
+			.hb-n{font-size:10px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.hb-t{height:6px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;}
+			.hb-f{height:100%;background:linear-gradient(90deg,#5c677d,#0466c8,#38bdf8);border-radius:4px;}
+			.hb-v{font-size:9.5px;color:#cbd5e1;text-align:right;white-space:nowrap;}
+			.hb-v b{color:#ffffff;}
+			.tt-f{font-size:9.5px;color:#979dac;display:flex;justify-content:space-between;align-items:center;}
+			.tt-f b{color:#fca5a5;font-weight:600;}
+			</style>
+			<div class='tt'>
+			  <div class='tt-h'><span class='tt-m'>" & mName & "</span><span class='tt-b'>MONTHLY SNAPSHOT</span></div>
+			  <div class='kgrid'>
+			    <div class='kp'><div class='kv'>" & FORMAT(ord, "#,##0") & "</div><div class='kl'>Orders</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(otd, "0.0%") & "</div><div class='kl'>OTD %</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(del, "#,##0") & "</div><div class='kl'>Delayed</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(csat, "0.00") & "</div><div class='kl'>CSAT</div></div>
+			  </div>
+			  <div class='hubs'>
+			    <div class='hb-tlt'>Top 3 Hubs (Orders &amp; OTD)</div>
+			    " & HubRows & "
+			  </div>
+			  <div class='tt-f'><span>#1 Delay Driver:</span><b>" & IF(ISBLANK(TopCause), "None", TopCause) & "</b></div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: f6a4fba5-d2c5-431e-9e30-32ddee55db1f
+
+	measure 'HTML TT - Delay' =
+			
+			VAR cName = SELECTEDVALUE(orders[delay_reason], "All Delay Causes")
+			VAR del = [Delayed Orders]
+			VAR totDel = CALCULATE([Delayed Orders], REMOVEFILTERS(orders[delay_reason]))
+			VAR sharePct = DIVIDE(del, totDel, 0)
+			VAR avgHrs = [Avg Delivery Hours]
+			VAR csat = [Avg CSAT Score]
+			VAR TopHubs = TOPN(3, VALUES(hubs[hubname]), [Delayed Orders], DESC)
+			VAR MaxH = MAXX(TopHubs, [Delayed Orders])
+			VAR HubRows = CONCATENATEX(
+			    TopHubs,
+			    VAR hNm = SUBSTITUTE(hubs[hubname], " Hub", "")
+			    VAR hDel = [Delayed Orders]
+			    VAR hHrs = [Avg Delivery Hours]
+			    VAR pct = ROUND(DIVIDE(hDel, MaxH, 0) * 100, 0)
+			    RETURN
+			    "<div class='hb-r'><span class='hb-n'>" & hNm & "</span><div class='hb-t'><div class='hb-f' style='width:" & pct & "%'></div></div><span class='hb-v'>" & FORMAT(hDel, "#,##0") & " <b>(" & FORMAT(hHrs, "0.0") & "h)</b></span></div>",
+			    "",
+			    [Delayed Orders], DESC
+			)
+			VAR TopVehTbl = TOPN(1, VALUES(orders[vehicle_type]), [Delayed Orders], DESC)
+			VAR TopVeh = MAXX(TopVehTbl, orders[vehicle_type])
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#001233;font-family:'Segoe UI',sans-serif;color:#fff;}
+			.tt{width:100%;height:100vh;padding:10px 12px;background:linear-gradient(145deg,#00245c,#001438,#000d24);border:1.5px solid #0466c8;border-top:4px solid #2286eb;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;}
+			.tt-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(151,157,172,0.22);padding-bottom:6px;gap:6px;}
+			.tt-m{font-size:14px;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.tt-b{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(4,102,200,0.3);border:1px solid #0466c8;color:#93c5fd;white-space:nowrap;}
+			.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+			.kp{background:rgba(255,255,255,0.05);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:5px 4px;text-align:center;}
+			.kv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#ffffff;line-height:1.1;}
+			.kl{font-size:8px;font-weight:700;color:#979dac;text-transform:uppercase;margin-top:2px;}
+			.hubs{background:rgba(0,12,34,0.65);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;}
+			.hb-tlt{font-size:8.5px;font-weight:700;color:#93c5fd;letter-spacing:0.8px;text-transform:uppercase;}
+			.hb-r{display:grid;grid-template-columns:72px 1fr 78px;align-items:center;gap:6px;}
+			.hb-n{font-size:10px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.hb-t{height:6px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;}
+			.hb-f{height:100%;background:linear-gradient(90deg,#5c677d,#0466c8,#38bdf8);border-radius:4px;}
+			.hb-v{font-size:9.5px;color:#cbd5e1;text-align:right;white-space:nowrap;}
+			.hb-v b{color:#ffffff;}
+			.tt-f{font-size:9.5px;color:#979dac;display:flex;justify-content:space-between;align-items:center;}
+			.tt-f b{color:#93c5fd;font-weight:700;}
+			</style>
+			<div class='tt'>
+			  <div class='tt-h'><span class='tt-m'>" & cName & "</span><span class='tt-b'>DELAY IMPACT</span></div>
+			  <div class='kgrid'>
+			    <div class='kp'><div class='kv'>" & FORMAT(del, "#,##0") & "</div><div class='kl'>Delayed</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(sharePct, "0.0%") & "</div><div class='kl'>Share %</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(avgHrs, "0.0") & "h</div><div class='kl'>Avg Hrs</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(csat, "0.00") & "</div><div class='kl'>CSAT</div></div>
+			  </div>
+			  <div class='hubs'>
+			    <div class='hb-tlt'>Most Affected Hubs (Delays &amp; Avg Hrs)</div>
+			    " & HubRows & "
+			  </div>
+			  <div class='tt-f'><span>Most Impacted Fleet Type:</span><b>" & IF(ISBLANK(TopVeh), "N/A", TopVeh) & "</b></div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: 042c7ce9-8746-4284-923c-ca379ad7eefd
+
+	measure 'HTML TT - Hub' =
+			
+			VAR hName = SELECTEDVALUE(hubs[hubname], "All Texas Hubs")
+			VAR ord = [Total Orders]
+			VAR otd = [OTD %]
+			VAR delRate = [Delay Rate %]
+			VAR cap = SUM(hubs[hub_capacity])
+			VAR proc = [Avg Hub Processing Hours]
+			VAR csat = [Avg CSAT Score]
+			VAR dash = ROUND(otd * 201.1, 1)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([OTD %]))
+			VAR MinV = MINX(Tbl, [OTD %])
+			VAR MaxV = MAXX(Tbl, [OTD %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [OTD %])
+			VAR LastY = ROUND(28 - DIVIDE(LastV - MinV, Rng) * 22, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(3 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 174, 1) & "," & ROUND(28 - DIVIDE([OTD %] - MinV, Rng) * 22, 1), " ", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#e8eef6;font-family:'Segoe UI',sans-serif;}
+			.bento{width:100%;height:100vh;display:grid;grid-template-columns:138px 1fr;border-radius:12px;overflow:hidden;border:1.5px solid #0466c8;background:#f8fafd;}
+			.b-left{background:linear-gradient(160deg,#002855,#001438,#000d24);padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;border-right:2px solid #0466c8;}
+			.b-badge{font-size:8.5px;font-weight:700;letter-spacing:0.8px;padding:3px 8px;border-radius:10px;background:rgba(4,102,200,0.35);border:1px solid #2286eb;color:#93c5fd;text-transform:uppercase;}
+			.ring-box{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;}
+			.ring-svg{width:96px;height:96px;transform:rotate(-90deg);}
+			.ring-txt{position:absolute;text-align:center;}
+			.ring-val{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:21px;font-weight:700;color:#fff;line-height:1;}
+			.ring-sub{font-size:8.5px;font-weight:700;color:#979dac;letter-spacing:0.6px;margin-top:2px;}
+			.b-foot{font-size:9.5px;color:#cbd5e1;text-align:center;}
+			.b-foot b{color:#38bdf8;}
+			.b-right{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#ffffff,#eef2f8);}
+			.r-head{border-bottom:1.5px solid #dce2ec;padding-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+			.r-title{font-size:14px;font-weight:700;color:#001233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.r-csat{font-size:10px;font-weight:700;color:#0466c8;background:#e1e8f3;padding:2px 7px;border-radius:8px;}
+			.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+			.mc{background:#ffffff;border:1px solid #dce2ec;border-left:3px solid #0466c8;border-radius:7px;padding:4px 8px;}
+			.mc.alt{border-left-color:#33415c;}
+			.mv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:15px;font-weight:700;color:#001233;line-height:1.1;}
+			.ml{font-size:8px;font-weight:700;color:#5c677d;text-transform:uppercase;letter-spacing:0.4px;}
+			.sp-wrap{background:#ffffff;border:1px solid #dce2ec;border-radius:8px;padding:5px 8px;}
+			.sp-lbl{font-size:8px;font-weight:700;color:#33415c;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px;display:flex;justify-content:space-between;}
+			.sp-svg{width:100%;height:32px;display:block;}
+			</style>
+			<div class='bento'>
+			  <div class='b-left'>
+			    <span class='b-badge'>Hub Gauge</span>
+			    <div class='ring-box'>
+			      <svg class='ring-svg' viewBox='0 0 84 84'>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='7'/>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='#2286eb' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & dash & " 201.1'/>
+			      </svg>
+			      <div class='ring-txt'><div class='ring-val'>" & FORMAT(otd, "0.0%") & "</div><div class='ring-sub'>OTD RATE</div></div>
+			    </div>
+			    <div class='b-foot'>Delay Risk: <b>" & FORMAT(delRate, "0.0%") & "</b></div>
+			  </div>
+			  <div class='b-right'>
+			    <div class='r-head'><span class='r-title'>" & hName & "</span><span class='r-csat'>" & FORMAT(csat, "0.00") & " ★</span></div>
+			    <div class='mgrid'>
+			      <div class='mc'><div class='mv'>" & FORMAT(ord, "#,##0") & "</div><div class='ml'>Total Orders</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(cap, "#,##0") & "</div><div class='ml'>Hub Capacity</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(proc, "0.00") & "h</div><div class='ml'>Proc Time</div></div>
+			      <div class='mc'><div class='mv'>" & FORMAT([Avg Delivery Hours], "0.0") & "h</div><div class='ml'>Avg Transit</div></div>
+			    </div>
+			    <div class='sp-wrap'>
+			      <div class='sp-lbl'><span>Monthly OTD Trend</span><span>24M</span></div>
+			      <svg class='sp-svg' viewBox='0 0 180 32'>
+			        <defs><linearGradient id='hg1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <polygon points='3,32 " & Pts & " 177,32' fill='url(#hg1)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='177' cy='" & LastY & "' r='3' fill='#001845' stroke='#ffffff' stroke-width='1.2'/>
+			      </svg>
+			    </div>
+			  </div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: c9b84d82-8386-4081-a400-d25e8b007c9b
+
+	measure 'HTML TT - Speed' =
+			
+			VAR sName = SELECTEDVALUE(orders[Speed Tier], "All Speed Tiers")
+			VAR ord = [Total Orders]
+			VAR totAll = CALCULATE([Total Orders], REMOVEFILTERS(orders[Speed Tier]))
+			VAR sharePct = DIVIDE(ord, totAll, 0)
+			VAR avgHrs = [Avg Delivery Hours]
+			VAR proc = [Avg Hub Processing Hours]
+			VAR csat = [Avg CSAT Score]
+			VAR otd = [OTD %]
+			VAR dash = ROUND(DIVIDE(csat, 5, 0) * 201.1, 1)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(28 - DIVIDE(LastV - MinV, Rng) * 22, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(3 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 174, 1) & "," & ROUND(28 - DIVIDE([Total Orders] - MinV, Rng) * 22, 1), " ", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#e8eef6;font-family:'Segoe UI',sans-serif;}
+			.bento{width:100%;height:100vh;display:grid;grid-template-columns:126px minmax(0,1fr);border-radius:12px;overflow:hidden;border:1.5px solid #0466c8;background:#f8fafd;}
+			.b-left{background:linear-gradient(160deg,#002855,#001438,#000d24);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;border-right:2px solid #0466c8;}
+			.b-badge{font-size:8px;font-weight:700;letter-spacing:0.8px;padding:3px 8px;border-radius:10px;background:rgba(4,102,200,0.35);border:1px solid #2286eb;color:#93c5fd;text-transform:uppercase;}
+			.ring-box{position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;}
+			.ring-svg{width:88px;height:88px;transform:rotate(-90deg);}
+			.ring-txt{position:absolute;text-align:center;}
+			.ring-val{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1;}
+			.ring-sub{font-size:8px;font-weight:700;color:#979dac;letter-spacing:0.5px;margin-top:2px;}
+			.b-foot{font-size:9px;color:#cbd5e1;text-align:center;}
+			.b-foot b{color:#34d399;}
+			.b-right{min-width:0;padding:10px 10px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#ffffff,#eef2f8);}
+			.r-head{border-bottom:1.5px solid #dce2ec;padding-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;}
+			.r-title{font-size:12px;font-weight:700;color:#001233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+			.r-shr{font-size:9.5px;font-weight:700;color:#023e7d;background:#e1e8f3;padding:2px 6px;border-radius:8px;white-space:nowrap;flex-shrink:0;}
+			.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+			.mc{background:#ffffff;border:1px solid #dce2ec;border-left:3px solid #0466c8;border-radius:7px;padding:4px 7px;min-width:0;}
+			.mc.alt{border-left-color:#33415c;}
+			.mv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#001233;line-height:1.1;}
+			.ml{font-size:7.5px;font-weight:700;color:#5c677d;text-transform:uppercase;letter-spacing:0.4px;}
+			.sp-wrap{background:#ffffff;border:1px solid #dce2ec;border-radius:8px;padding:5px 8px;min-width:0;}
+			.sp-lbl{font-size:7.5px;font-weight:700;color:#33415c;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px;display:flex;justify-content:space-between;}
+			.sp-svg{width:100%;height:30px;display:block;}
+			</style>
+			<div class='bento'>
+			  <div class='b-left'>
+			    <span class='b-badge'>CSAT Score</span>
+			    <div class='ring-box'>
+			      <svg class='ring-svg' viewBox='0 0 84 84'>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='7'/>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='#38bdf8' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & dash & " 201.1'/>
+			      </svg>
+			      <div class='ring-txt'><div class='ring-val'>" & FORMAT(csat, "0.00") & "</div><div class='ring-sub'>OUT OF 5.0</div></div>
+			    </div>
+			    <div class='b-foot'>On-Time: <b>" & FORMAT(otd, "0.0%") & "</b></div>
+			  </div>
+			  <div class='b-right'>
+			    <div class='r-head'><span class='r-title'>" & sName & "</span><span class='r-shr'>" & FORMAT(sharePct, "0.0%") & " Share</span></div>
+			    <div class='mgrid'>
+			      <div class='mc'><div class='mv'>" & FORMAT(ord, "#,##0") & "</div><div class='ml'>Tier Orders</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(avgHrs, "0.0") & "h</div><div class='ml'>Avg Transit</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(proc, "0.00") & "h</div><div class='ml'>Hub Proc</div></div>
+			      <div class='mc'><div class='mv'>" & FORMAT([Delayed Orders], "#,##0") & "</div><div class='ml'>Delayed</div></div>
+			    </div>
+			    <div class='sp-wrap'>
+			      <div class='sp-lbl'><span>Monthly Volume Trend</span><span>24M</span></div>
+			      <svg class='sp-svg' viewBox='0 0 180 32'>
+			        <defs><linearGradient id='sg_sp' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0353a4' stop-opacity='0.35'/><stop offset='100%' stop-color='#0353a4' stop-opacity='0'/></linearGradient></defs>
+			        <polygon points='3,32 " & Pts & " 177,32' fill='url(#sg_sp)'/>
+			        <polyline fill='none' stroke='#0353a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='177' cy='" & LastY & "' r='3' fill='#001845' stroke='#ffffff' stroke-width='1.2'/>
+			      </svg>
+			    </div>
+			  </div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: cf7463ed-d601-4db9-8c35-77099fb5f18a
+
+	measure 'Active Hubs' = COUNTROWS(hubs)
+		formatString: 0
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: 9a1d6fa8-7299-4df1-b63c-fb68f6f8f8a4
+
+	measure 'Total Hub Capacity' = SUM(hubs[hub_capacity])
+		formatString: 0
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: 8cb3a4aa-26d1-49a8-bb8c-fee5d41c4455
+
+	measure 'Avg Daily Orders' = DIVIDE([Total Orders], DISTINCTCOUNT(orders[order_date]), 0)
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: eedb11bf-a259-42ad-9b89-ad8ee65fcdda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hub Utilization %' = DIVIDE([Avg Daily Orders], [Total Hub Capacity], 0)
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: d048a089-e0a8-40c6-8e22-e36c967a3987
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peak Daily Orders' = MAXX(VALUES(orders[order_date]), [Total Orders])
+		formatString: 0
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: 478ac7cd-30e9-4eae-bbd8-2f9049b9525f
+
+	measure 'HTML KPI Hub 1 - Active' =
+			
+			VAR hCnt = [Active Hubs]
+			VAR TopVolTbl = TOPN(1, VALUES(hubs[hubname]), [Total Orders], DESC)
+			VAR TopVolHub = SUBSTITUTE(MAXX(TopVolTbl, hubs[hubname]), " Hub", "")
+			VAR BestOtdTbl = TOPN(1, VALUES(hubs[hubname]), [OTD %], DESC)
+			VAR BestOtdHub = SUBSTITUTE(MAXX(BestOtdTbl, hubs[hubname]), " Hub", "")
+			VAR BestOtdVal = MAXX(BestOtdTbl, [OTD %])
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Total Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Total Orders], "#,##0") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi skpi-dark'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Active Texas Hubs</span></div><span class='skpi-tag'>TX NETWORK</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(hCnt, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgh1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.75'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='rgba(255,255,255,0.16)' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgh1)'/>
+			        <polyline fill='none' stroke='#60a5fa' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(96,165,250,0.3)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Top Vol</span><span class='stat-val'>" & TopVolHub & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Best OTD</span><span class='stat-val'>" & BestOtdHub & " (" & FORMAT(BestOtdVal, "0.0%") & ")</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: d37a5a5a-065e-4664-b610-9b42f4f63e23
+
+	measure 'HTML KPI Hub 2 - Capacity' =
+			
+			VAR cap = [Total Hub Capacity]
+			VAR util = [Hub Utilization %]
+			VAR pk = [Peak Daily Orders]
+			VAR avgD = [Avg Daily Orders]
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg Daily Orders]))
+			VAR MinV = MINX(Tbl, [Avg Daily Orders])
+			VAR MaxV = MAXX(Tbl, [Avg Daily Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg Daily Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg Daily Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg Daily Orders], "0.0") & "/d" RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Rated Hub Capacity</span></div><span class='skpi-tag'>" & FORMAT(util, "0.0%") & " UTIL</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(cap, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgh2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgh2)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(4,102,200,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Avg/Day</span><span class='stat-val'>" & FORMAT(avgD, "0.0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Peak Day</span><span class='stat-val'>" & FORMAT(pk, "#,##0") & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: b9158c00-258c-4564-9a96-334c2bb7c12a
+
+	measure 'HTML KPI Hub 3 - Processing' =
+			
+			VAR CurrVal = [Avg Hub Processing Hours]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Avg Hub Processing Hours], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Avg Hub Processing Hours], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Avg Hub Processing Hours], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Avg Hub Processing Hours], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = DIVIDE(CurrM - PrevM, PrevM)
+			VAR YoY = DIVIDE(CurrY - PrevY, PrevY)
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM <= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY <= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg Hub Processing Hours]))
+			VAR MinV = MINX(Tbl, [Avg Hub Processing Hours])
+			VAR MaxV = MAXX(Tbl, [Avg Hub Processing Hours])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg Hub Processing Hours])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg Hub Processing Hours] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg Hub Processing Hours], "0.00") & "h" RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Hub Processing</span></div><span class='skpi-tag'>DOCK HRS</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.00") & "h</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgh3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0353a4' stop-opacity='0.35'/><stop offset='100%' stop-color='#0353a4' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgh3)'/>
+			        <polyline fill='none' stroke='#0353a4' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(3,83,164,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0353a4' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: 4ce47756-347d-4641-a719-0b53b8957fea
+
+	measure 'HTML KPI Hub 4 - Daily Flow' =
+			
+			VAR CurrVal = [Avg Daily Orders]
+			VAR LatestD = MAX(Dim_Date[Date])
+			VAR LatestYM = MAX(Dim_Date[YearMonthSort])
+			VAR PrevD = EDATE(LatestD, -1)
+			VAR PrevYM = YEAR(PrevD)*100 + MONTH(PrevD)
+			VAR LatestYr = MAX(Dim_Date[Year])
+			VAR CurrM = CALCULATE([Avg Daily Orders], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = LatestYM)
+			VAR PrevM = CALCULATE([Avg Daily Orders], REMOVEFILTERS(Dim_Date), Dim_Date[YearMonthSort] = PrevYM)
+			VAR CurrY = CALCULATE([Avg Daily Orders], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr)
+			VAR PrevY = CALCULATE([Avg Daily Orders], REMOVEFILTERS(Dim_Date), Dim_Date[Year] = LatestYr - 1)
+			VAR MoM = DIVIDE(CurrM - PrevM, PrevM)
+			VAR YoY = DIVIDE(CurrY - PrevY, PrevY)
+			VAR MoMCls = IF(ISBLANK(PrevM), "neu", IF(MoM >= 0, "up-good", "dn-bad"))
+			VAR YoYCls = IF(ISBLANK(PrevY), "neu", IF(YoY >= 0, "up-good", "dn-bad"))
+			VAR MoMArr = IF(ISBLANK(PrevM), "•", IF(MoM >= 0, "▲", "▼"))
+			VAR YoYArr = IF(ISBLANK(PrevY), "•", IF(YoY >= 0, "▲", "▼"))
+			VAR MoMTxt = IF(ISBLANK(PrevM), "N/A", FORMAT(ABS(MoM), "0.0%"))
+			VAR YoYTxt = IF(ISBLANK(PrevY), "N/A", FORMAT(ABS(YoY), "0.0%"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg Daily Orders]))
+			VAR MinV = MINX(Tbl, [Avg Daily Orders])
+			VAR MaxV = MAXX(Tbl, [Avg Daily Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg Daily Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg Daily Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg Daily Orders], "0.0") & "/d" RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Daily Throughput</span></div><span class='skpi-tag'>ORDERS/DAY</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(CurrVal, "0.0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgh4' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#33415c' stop-opacity='0.35'/><stop offset='100%' stop-color='#33415c' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgh4)'/>
+			        <polyline fill='none' stroke='#33415c' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(51,65,92,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#33415c' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Last Mo</span><span class='stat-val'><span class='" & MoMCls & "'>" & MoMArr & "</span> " & MoMTxt & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Last Yr</span><span class='stat-val'><span class='" & YoYCls & "'>" & YoYArr & "</span> " & YoYTxt & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: ef8a1146-57b5-4078-bf16-c3568d9dbfb4
+
+	measure 'HTML Hubs - 6 Grid' =
+			
+			VAR HubList = VALUES(hubs[hubname])
+			VAR HubRows = CONCATENATEX(
+			    HubList,
+			    VAR hName = hubs[hubname]
+			    VAR hShort = SUBSTITUTE(SUBSTITUTE(hName, " Main Hub", ""), " Hub", "")
+			    VAR ord = CALCULATE([Total Orders], hubs[hubname] = hName)
+			    VAR otd = CALCULATE([OTD %], hubs[hubname] = hName)
+			    VAR delRate = CALCULATE([Delay Rate %], hubs[hubname] = hName)
+			    VAR cap = CALCULATE(SUM(hubs[hub_capacity]), hubs[hubname] = hName)
+			    VAR proc = CALCULATE([Avg Hub Processing Hours], hubs[hubname] = hName)
+			    VAR deliv = CALCULATE([Avg Delivery Hours], hubs[hubname] = hName)
+			    VAR avgDaily = CALCULATE([Avg Daily Orders], hubs[hubname] = hName)
+			    VAR util = DIVIDE(avgDaily, cap, 0)
+			    VAR utilPct = MIN(100, ROUND(util * 100, 0))
+			    VAR maxOrders = MAXX(ALL(hubs[hubname]), [Total Orders])
+			    VAR barWidth = ROUND(DIVIDE(ord, maxOrders, 0) * 100, 0)
+			    VAR statusTag = IF(otd >= 0.81, "OPTIMAL", IF(otd >= 0.79, "STABLE", "CRITICAL"))
+			    VAR tagCls = IF(otd >= 0.81, "badge-opt", IF(otd >= 0.79, "badge-stb", "badge-crit"))
+			    RETURN
+			    "<tr class='hub-row'>
+			      <td class='td-hub'>
+			        <div class='hub-name'>" & hShort & "</div>
+			        <div class='hub-cap'>Cap: " & FORMAT(cap, "#,##0") & " units</div>
+			      </td>
+			      <td class='td-vol'>
+			        <div class='vol-num'>" & FORMAT(ord, "#,##0") & "</div>
+			        <div class='vol-track'><div class='vol-bar' style='width:" & barWidth & "%;'></div></div>
+			      </td>
+			      <td class='td-otd'>
+			        <span class='badge " & tagCls & "'>" & FORMAT(otd, "0.0%") & "</span>
+			      </td>
+			      <td class='td-num'>" & FORMAT(delRate, "0.0%") & "</td>
+			      <td class='td-num'>" & FORMAT(proc, "0.00") & "h</td>
+			      <td class='td-num'>" & FORMAT(deliv, "0.0") & "h</td>
+			    </tr>",
+			    "",
+			    [Total Orders], DESC
+			)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:transparent;font-family:'Segoe UI',sans-serif;}
+			.wrap{width:100%;height:100vh;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;}
+			.hub-tbl{width:100%;border-collapse:separate;border-spacing:0 10px;}
+			.hub-tbl th{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7d8597;padding:0 16px 8px 16px;text-align:left;}
+			.hub-tbl th.th-r{text-align:right;}
+			.hub-tbl th.th-c{text-align:center;}
+			.hub-row{background:linear-gradient(145deg,#001d4a,#001438,#000d24);border:1px solid #33415c;box-shadow:0 6px 14px rgba(0,18,51,0.22);border-radius:12px;transition:all 0.2s ease;}
+			.hub-row:hover{background:linear-gradient(145deg,#002855,#001c4d,#00102e);box-shadow:0 8px 20px rgba(4,102,200,0.35);}
+			.hub-row td{padding:16px 18px;color:#f1f5f9;vertical-align:middle;}
+			.hub-row td:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px;border-left:4px solid #0466c8;}
+			.hub-row td:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px;}
+			.td-hub{width:22%;}
+			.hub-name{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:20px;font-weight:700;color:#ffffff;line-height:1.1;}
+			.hub-cap{font-size:11.5px;color:#979dac;font-weight:600;margin-top:2px;}
+			.td-vol{width:26%;}
+			.vol-num{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:18px;font-weight:700;color:#ffffff;margin-bottom:4px;}
+			.vol-track{width:100%;height:7px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
+			.vol-bar{height:100%;background:linear-gradient(90deg,#0466c8,#38bdf8);border-radius:4px;}
+			.td-otd{width:16%;text-align:center;}
+			.badge{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:16px;font-weight:700;padding:6px 14px;border-radius:20px;display:inline-block;letter-spacing:0.5px;}
+			.badge-opt{background:rgba(52,211,153,0.18);color:#6ee7b7;border:1.5px solid #10b981;}
+			.badge-stb{background:rgba(56,189,248,0.18);color:#7dd3fc;border:1.5px solid #0284c7;}
+			.badge-crit{background:rgba(251,113,133,0.18);color:#fda4af;border:1.5px solid #e11d48;}
+			.td-num{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:17px;font-weight:700;color:#f8fafc;text-align:right;}
+			</style>
+			<div class='wrap'>
+			  <table class='hub-tbl'>
+			    <thead>
+			      <tr>
+			        <th>Hub Center</th>
+			        <th>Orders Volume</th>
+			        <th class='th-c'>On-Time Rate</th>
+			        <th class='th-r'>Delay Risk</th>
+			        <th class='th-r'>Dock Processing</th>
+			        <th class='th-r'>Avg Transit</th>
+			      </tr>
+			    </thead>
+			    <tbody>
+			      " & HubRows & "
+			    </tbody>
+			  </table>
+			</div>"
+		displayFolder: Dashboard (Hubs) Measures
+		lineageTag: b2ea54b6-11e5-4c0b-a734-94cc4e4e1f40
+
+	measure 'Total Fleet Size' = COUNTROWS(vehicles)
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 4462f155-930d-4641-98ab-6876f20fbd36
+
+	measure 'Active Vehicles' = CALCULATE(COUNTROWS(vehicles), vehicles[vehicle_status] = "Active")
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 857ca61d-7f0d-4d31-bb26-7d227282d9f6
+
+	measure 'Maintenance Vehicles' = CALCULATE(COUNTROWS(vehicles), vehicles[vehicle_status] = "Maintenance")
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 86a689d6-287f-49d9-96e1-bd7fa4a884b8
+
+	measure 'Fleet Availability %' = DIVIDE([Active Vehicles], [Total Fleet Size], 0)
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: c478ebec-a643-4f21-bbb8-1b236e9070b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Maintenance Alerts' = CALCULATE(COUNTROWS(vehicles), vehicles[maintenance_count_alert] = 1)
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 73871397-ba66-4071-96f1-dd0ca88b4878
+
+	measure 'Avg Breakdowns' = AVERAGE(vehicles[breakdown])
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: c995cbcd-64fb-4c0b-9474-19e3ef7182c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Vehicle Age' = AVERAGE(vehicles[Vehicle Age Years])
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 453be34e-53b3-4a4b-9966-c71c967c1b79
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Breakdown Delays' = CALCULATE([Delayed Orders], orders[delay_reason] = "Vehicle Breakdown")
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 385542be-8306-4560-9bd8-871ab44c5d31
+
+	measure 'HTML KPI Fleet 1 - Total' =
+			
+			VAR tot = [Total Fleet Size]
+			VAR act = [Active Vehicles]
+			VAR mnt = [Maintenance Vehicles]
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Total Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Total Orders], "#,##0") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi skpi-dark'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Total Fleet Size</span></div><span class='skpi-tag'>UNITS</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(tot, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgf1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.75'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='rgba(255,255,255,0.16)' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgf1)'/>
+			        <polyline fill='none' stroke='#60a5fa' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(96,165,250,0.3)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Active</span><span class='stat-val'><span class='up-good'>●</span> " & FORMAT(act, "#,##0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Maint</span><span class='stat-val'><span class='dn-bad'>●</span> " & FORMAT(mnt, "#,##0") & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 1f4dc864-3b38-4867-8f9c-a5f2963a74b3
+
+	measure 'HTML KPI Fleet 2 - Availability' =
+			
+			VAR avail = [Fleet Availability %]
+			VAR otd = [OTD %]
+			VAR age = [Avg Vehicle Age]
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([OTD %]))
+			VAR MinV = MINX(Tbl, [OTD %])
+			VAR MaxV = MAXX(Tbl, [OTD %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [OTD %])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([OTD %] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([OTD %], "0.0%") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Fleet Availability</span></div><span class='skpi-tag'>DISPATCH</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(avail, "0.0%") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgf2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgf2)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(4,102,200,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Fleet OTD</span><span class='stat-val'>" & FORMAT(otd, "0.0%") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Avg Age</span><span class='stat-val'>" & FORMAT(age, "0.0") & " yrs</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 3bb10fbe-0279-4968-8371-ce987db937df
+
+	measure 'HTML KPI Fleet 3 - Alerts' =
+			
+			VAR alrt = COALESCE([Active Maintenance Alerts], 0)
+			VAR tot = [Total Fleet Size]
+			VAR alrtPct = DIVIDE(alrt, tot, 0)
+			VAR bdDel = COALESCE([Breakdown Delays], 0)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Breakdown Delays]))
+			VAR MinV = MINX(Tbl, [Breakdown Delays])
+			VAR MaxV = MAXX(Tbl, [Breakdown Delays])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Breakdown Delays])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Breakdown Delays] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Breakdown Delays], "#,##0") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Maintenance Alerts</span></div><span class='skpi-tag'>ALERT = 1</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(alrt, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgf3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0353a4' stop-opacity='0.35'/><stop offset='100%' stop-color='#0353a4' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgf3)'/>
+			        <polyline fill='none' stroke='#0353a4' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(3,83,164,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0353a4' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Alert Rate</span><span class='stat-val'>" & FORMAT(alrtPct, "0.0%") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>BD Delays</span><span class='stat-val'>" & FORMAT(bdDel, "#,##0") & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: c3f35795-48b3-4d23-95e5-fc58ef4e713f
+
+	measure 'HTML KPI Fleet 4 - Breakdowns' =
+			
+			VAR avgBd = [Avg Breakdowns]
+			VAR maxBd = MAX(vehicles[breakdown])
+			VAR WorstTbl = TOPN(1, VALUES(vehicles[vehicle_model]), [Avg Breakdowns], DESC)
+			VAR WorstMod = MAXX(WorstTbl, vehicles[vehicle_model])
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Delay Rate %]))
+			VAR MinV = MINX(Tbl, [Delay Rate %])
+			VAR MaxV = MAXX(Tbl, [Delay Rate %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Delay Rate %])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Delay Rate %] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Delay Rate %], "0.0%") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Breakdowns</span></div><span class='skpi-tag'>PER UNIT</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(avgBd, "0.0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgf4' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#33415c' stop-opacity='0.35'/><stop offset='100%' stop-color='#33415c' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgf4)'/>
+			        <polyline fill='none' stroke='#33415c' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(51,65,92,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#33415c' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Max Unit</span><span class='stat-val'>" & FORMAT(maxBd, "#,##0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Top Risk</span><span class='stat-val' style='font-size:10.5px;'>" & LEFT(WorstMod, 15) & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 23966de7-9e21-4df0-860c-c05d857655a8
+
+	measure 'Vehicle Breakdowns' = SUM(vehicles[breakdown])
+		formatString: 0
+		displayFolder: Dashboard (Fleet) Measures
+		lineageTag: 31c4dede-6c57-4bee-b7bd-5760e28d620a
+
+	measure 'HTML TT - Vehicle Model' =
+			
+			VAR mName = SELECTEDVALUE(vehicles[vehicle_model], "All Fleet Models")
+			VAR units = [Total Fleet Size]
+			VAR avail = [Fleet Availability %]
+			VAR avgBd = [Avg Breakdowns]
+			VAR otd = [OTD %]
+			VAR TopUnits = TOPN(3, VALUES(vehicles[vehicle_code]), [Vehicle Breakdowns], DESC)
+			VAR MaxBd = MAXX(TopUnits, [Vehicle Breakdowns])
+			VAR UnitRows = CONCATENATEX(
+			    TopUnits,
+			    VAR uCode = vehicles[vehicle_code]
+			    VAR uBd = [Vehicle Breakdowns]
+			    VAR uSt = CALCULATE(MAX(vehicles[vehicle_status]))
+			    VAR pct = ROUND(DIVIDE(uBd, MaxBd, 0) * 100, 0)
+			    RETURN
+			    "<div class='hb-r'><span class='hb-n'>" & uCode & "</span><div class='hb-t'><div class='hb-f' style='width:" & pct & "%'></div></div><span class='hb-v'>" & FORMAT(uBd, "#,##0") & " bd <b>(" & IF(uSt = "Maintenance", "Maint", "Active") & ")</b></span></div>",
+			    "",
+			    [Vehicle Breakdowns], DESC
+			)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#001233;font-family:'Segoe UI',sans-serif;color:#fff;}
+			.tt{width:100%;height:100vh;padding:10px 12px;background:linear-gradient(145deg,#00245c,#001438,#000d24);border:1.5px solid #0466c8;border-top:4px solid #2286eb;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;}
+			.tt-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(151,157,172,0.22);padding-bottom:6px;gap:6px;}
+			.tt-m{font-size:14px;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.tt-b{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(4,102,200,0.3);border:1px solid #0466c8;color:#93c5fd;white-space:nowrap;}
+			.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+			.kp{background:rgba(255,255,255,0.05);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:5px 4px;text-align:center;}
+			.kv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#ffffff;line-height:1.1;}
+			.kl{font-size:8px;font-weight:700;color:#979dac;text-transform:uppercase;margin-top:2px;}
+			.hubs{background:rgba(0,12,34,0.65);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;}
+			.hb-tlt{font-size:8.5px;font-weight:700;color:#93c5fd;letter-spacing:0.8px;text-transform:uppercase;}
+			.hb-r{display:grid;grid-template-columns:64px 1fr 94px;align-items:center;gap:6px;}
+			.hb-n{font-size:10px;font-weight:700;color:#e2e8f0;}
+			.hb-t{height:6px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;}
+			.hb-f{height:100%;background:linear-gradient(90deg,#5c677d,#0466c8,#38bdf8);border-radius:4px;}
+			.hb-v{font-size:9.5px;color:#cbd5e1;text-align:right;white-space:nowrap;}
+			.hb-v b{color:#ffffff;}
+			.tt-f{font-size:9.5px;color:#979dac;display:flex;justify-content:space-between;align-items:center;}
+			.tt-f b{color:#93c5fd;font-weight:700;}
+			</style>
+			<div class='tt'>
+			  <div class='tt-h'><span class='tt-m'>" & mName & "</span><span class='tt-b'>MODEL HEALTH</span></div>
+			  <div class='kgrid'>
+			    <div class='kp'><div class='kv'>" & FORMAT(units, "#,##0") & "</div><div class='kl'>Units</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(avail, "0.0%") & "</div><div class='kl'>Avail %</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(avgBd, "0.0") & "</div><div class='kl'>Avg BD</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(otd, "0.0%") & "</div><div class='kl'>OTD %</div></div>
+			  </div>
+			  <div class='hubs'>
+			    <div class='hb-tlt'>Top 3 Highest Breakdown Units</div>
+			    " & UnitRows & "
+			  </div>
+			  <div class='tt-f'><span>Avg Fleet Age: <b>" & FORMAT([Avg Vehicle Age], "0.0") & " yrs</b></span><span>Total Orders: <b>" & FORMAT([Total Orders], "#,##0") & "</b></span></div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: 3d9709f3-527e-495b-b25a-5c695cfa4592
+
+	measure 'HTML TT - Vehicle Unit' =
+			
+			VAR uCode = SELECTEDVALUE(vehicles[vehicle_code], "All Units")
+			VAR uModel = SELECTEDVALUE(vehicles[vehicle_model], "Fleet Asset")
+			VAR uStatus = SELECTEDVALUE(vehicles[vehicle_status], "Mixed")
+			VAR bd = [Vehicle Breakdowns]
+			VAR age = [Avg Vehicle Age]
+			VAR ord = [Total Orders]
+			VAR otd = [OTD %]
+			VAR dash = ROUND(otd * 201.1, 1)
+			VAR ringClr = IF(uStatus = "Maintenance", "#fb7185", "#2286eb")
+			VAR stClr = IF(uStatus = "Maintenance", "#fb7185", "#34d399")
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(28 - DIVIDE(LastV - MinV, Rng) * 22, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(3 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 174, 1) & "," & ROUND(28 - DIVIDE([Total Orders] - MinV, Rng) * 22, 1), " ", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#e8eef6;font-family:'Segoe UI',sans-serif;}
+			.bento{width:100%;height:100vh;display:grid;grid-template-columns:126px minmax(0,1fr);border-radius:12px;overflow:hidden;border:1.5px solid #0466c8;background:#f8fafd;}
+			.b-left{background:linear-gradient(160deg,#002855,#001438,#000d24);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;border-right:2px solid #0466c8;}
+			.b-badge{font-size:8px;font-weight:700;letter-spacing:0.8px;padding:3px 8px;border-radius:10px;background:rgba(4,102,200,0.35);border:1px solid #2286eb;color:#93c5fd;text-transform:uppercase;}
+			.ring-box{position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;}
+			.ring-svg{width:88px;height:88px;transform:rotate(-90deg);}
+			.ring-txt{position:absolute;text-align:center;}
+			.ring-val{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1;}
+			.ring-sub{font-size:8px;font-weight:700;color:#979dac;letter-spacing:0.5px;margin-top:2px;}
+			.b-foot{font-size:9px;color:#cbd5e1;text-align:center;}
+			.b-right{min-width:0;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#ffffff,#eef2f8);}
+			.r-head{border-bottom:1.5px solid #dce2ec;padding-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;}
+			.r-title{font-size:12px;font-weight:700;color:#001233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+			.r-shr{font-size:9.5px;font-weight:700;color:#023e7d;background:#e1e8f3;padding:2px 6px;border-radius:8px;white-space:nowrap;flex-shrink:0;}
+			.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+			.mc{background:#ffffff;border:1px solid #dce2ec;border-left:3px solid #0466c8;border-radius:7px;padding:4px 7px;min-width:0;}
+			.mc.alt{border-left-color:#33415c;}
+			.mv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#001233;line-height:1.1;}
+			.ml{font-size:7.5px;font-weight:700;color:#5c677d;text-transform:uppercase;letter-spacing:0.4px;}
+			.sp-wrap{background:#ffffff;border:1px solid #dce2ec;border-radius:8px;padding:5px 8px;min-width:0;}
+			.sp-lbl{font-size:7.5px;font-weight:700;color:#33415c;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px;display:flex;justify-content:space-between;}
+			.sp-svg{width:100%;height:30px;display:block;}
+			</style>
+			<div class='bento'>
+			  <div class='b-left'>
+			    <span class='b-badge'>" & uCode & "</span>
+			    <div class='ring-box'>
+			      <svg class='ring-svg' viewBox='0 0 84 84'>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='7'/>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='" & ringClr & "' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & dash & " 201.1'/>
+			      </svg>
+			      <div class='ring-txt'><div class='ring-val'>" & FORMAT(otd, "0.0%") & "</div><div class='ring-sub'>UNIT OTD</div></div>
+			    </div>
+			    <div class='b-foot'>Status: <b style='color:" & stClr & ";'>" & uStatus & "</b></div>
+			  </div>
+			  <div class='b-right'>
+			    <div class='r-head'><span class='r-title'>" & uModel & "</span><span class='r-shr'>" & FORMAT(bd, "#,##0") & " BD</span></div>
+			    <div class='mgrid'>
+			      <div class='mc'><div class='mv'>" & FORMAT(ord, "#,##0") & "</div><div class='ml'>Orders Served</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(age, "0.0") & "y</div><div class='ml'>Vehicle Age</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT([Avg Delivery Hours], "0.0") & "h</div><div class='ml'>Avg Transit</div></div>
+			      <div class='mc'><div class='mv'>" & FORMAT([Avg CSAT Score], "0.00") & "★</div><div class='ml'>Avg CSAT</div></div>
+			    </div>
+			    <div class='sp-wrap'>
+			      <div class='sp-lbl'><span>Monthly Dispatch Volume</span><span>24M</span></div>
+			      <svg class='sp-svg' viewBox='0 0 180 32'>
+			        <defs><linearGradient id='sg_vu' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <polygon points='3,32 " & Pts & " 177,32' fill='url(#sg_vu)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='177' cy='" & LastY & "' r='3' fill='#001845' stroke='#ffffff' stroke-width='1.2'/>
+			      </svg>
+			    </div>
+			  </div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: c3500fe9-e57a-48e1-97aa-ee07af92504c
+
+	measure 'Active Drivers' = COUNTROWS(drivers)
+		formatString: 0
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: c0f6db90-c2bd-467e-afd2-f3ad393c03c1
+
+	measure 'Avg Driver Rating' = AVERAGE(drivers[performance_rating])
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 49cd4da1-6902-40bf-b0e0-9dcee6e06bd2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Driver Tenure' = AVERAGE(drivers[experience_years])
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 05f17183-e86f-47b6-915a-a6f829eda2a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orders Per Driver' = DIVIDE([Total Orders], [Active Drivers], 0)
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 6518e0c2-431e-4df3-8f6d-321055102e8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Rated Drivers' = CALCULATE(COUNTROWS(drivers), drivers[performance_rating] <= 2)
+		formatString: 0
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 88727f15-2dc8-4f8e-bc50-5a35f2cf03a3
+
+	measure 'HTML KPI Driver 1 - Roster' =
+			
+			VAR drv = [Active Drivers]
+			VAR opd = [Orders Per Driver]
+			VAR ft = CALCULATE(COUNTROWS(drivers), drivers[employment_type] = "Full-time")
+			VAR ftPct = DIVIDE(ft, drv, 0)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Total Orders]))
+			VAR MinV = MINX(Tbl, [Total Orders])
+			VAR MaxV = MAXX(Tbl, [Total Orders])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Total Orders])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Total Orders] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Total Orders], "#,##0") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi skpi-dark'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Active Driver Roster</span></div><span class='skpi-tag'>WORKFORCE</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(drv, "#,##0") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgd1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.75'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='rgba(255,255,255,0.16)' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgd1)'/>
+			        <polyline fill='none' stroke='#60a5fa' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(96,165,250,0.3)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Orders/Drv</span><span class='stat-val'>" & FORMAT(opd, "#,##0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Full-Time</span><span class='stat-val'>" & FORMAT(ft, "#,##0") & " (" & FORMAT(ftPct, "0%") & ")</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: f16d491e-96fb-4e83-b007-d3e4db807d0b
+
+	measure 'HTML KPI Driver 2 - Rating' =
+			
+			VAR rat = [Avg Driver Rating]
+			VAR top5 = COALESCE(CALCULATE(COUNTROWS(drivers), drivers[performance_rating] = 5), 0)
+			VAR low2 = COALESCE([Low Rated Drivers], 0)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([OTD %]))
+			VAR MinV = MINX(Tbl, [OTD %])
+			VAR MaxV = MAXX(Tbl, [OTD %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [OTD %])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([OTD %] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([OTD %], "0.0%") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Driver Rating</span></div><span class='skpi-tag'>SCALE 1–5</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(rat, "0.00") & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgd2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgd2)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(4,102,200,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0466c8' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Top (5★)</span><span class='stat-val'><span class='up-good'>●</span> " & FORMAT(top5, "#,##0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>At-Risk (≤2★)</span><span class='stat-val'><span class='dn-bad'>●</span> " & FORMAT(low2, "#,##0") & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: f0cf1f08-fefb-455f-a3da-5ba9cfe1d0df
+
+	measure 'HTML KPI Driver 3 - Tenure' =
+			
+			VAR ten = [Avg Driver Tenure]
+			VAR sen = COALESCE(CALCULATE(COUNTROWS(drivers), drivers[experience_years] >= 5), 0)
+			VAR otd = [OTD %]
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg Delivery Hours]))
+			VAR MinV = MINX(Tbl, [Avg Delivery Hours])
+			VAR MaxV = MAXX(Tbl, [Avg Delivery Hours])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg Delivery Hours])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg Delivery Hours] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg Delivery Hours], "0.0") & "h" RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Avg Experience Tenure</span></div><span class='skpi-tag'>YEARS</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val'>" & FORMAT(ten, "0.0") & "y</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgd3' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0353a4' stop-opacity='0.35'/><stop offset='100%' stop-color='#0353a4' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgd3)'/>
+			        <polyline fill='none' stroke='#0353a4' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(3,83,164,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#0353a4' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Senior (5y+)</span><span class='stat-val'>" & FORMAT(sen, "#,##0") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Cohort OTD</span><span class='stat-val'>" & FORMAT(otd, "0.0%") & "</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 259c9958-fc48-42ce-ab0c-bfe8fb455ab3
+
+	measure 'HTML KPI Driver 4 - Top Tier' =
+			
+			VAR TopTbl = TOPN(1, VALUES(drivers[employment_type]), [OTD %], DESC)
+			VAR TopName = MAXX(TopTbl, drivers[employment_type])
+			VAR TopOTD = CALCULATE([OTD %], drivers[employment_type] = TopName)
+			VAR TopRat = CALCULATE([Avg Driver Rating], drivers[employment_type] = TopName)
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([Avg CSAT Score]))
+			VAR MinV = MINX(Tbl, [Avg CSAT Score])
+			VAR MaxV = MAXX(Tbl, [Avg CSAT Score])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [Avg CSAT Score])
+			VAR LastY = ROUND(40 - DIVIDE(LastV - MinV, Rng) * 30, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(4 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 132, 1) & "," & ROUND(40 - DIVIDE([Avg CSAT Score] - MinV, Rng) * 30, 1), " ", Dim_Date[YearMonthSort], ASC)
+			VAR HoverCols = CONCATENATEX(Tbl, VAR ym = Dim_Date[YearMonthSort] VAR lbl = FORMAT(DATE(INT(ym/100), MOD(ym,100), 1), "MMM yy") & ": " & FORMAT([Avg CSAT Score], "0.00") RETURN "<div class='h-col' title='" & lbl & "'><span class='h-tip'>" & lbl & "</span></div>", "", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			[_KPI_CSS] &
+			"<div class='skpi'>
+			  <div class='skpi-top'><div class='skpi-tl'><span class='pulse'></span><span class='skpi-title'>Top Employment Tier</span></div><span class='skpi-tag'>BEST OTD</span></div>
+			  <div class='skpi-mid'>
+			    <div class='skpi-val' style='font-size:34px;'>" & TopName & "</div>
+			    <div class='spark-box'>
+			      <svg class='skpi-spark' viewBox='0 0 142 46'>
+			        <defs><linearGradient id='sgd4' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#33415c' stop-opacity='0.35'/><stop offset='100%' stop-color='#33415c' stop-opacity='0'/></linearGradient></defs>
+			        <line x1='4' y1='25' x2='136' y2='25' stroke='#cbd5e1' stroke-width='1' stroke-dasharray='3 3'/>
+			        <polygon points='4,46 " & Pts & " 136,46' fill='url(#sgd4)'/>
+			        <polyline fill='none' stroke='#33415c' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='136' cy='" & LastY & "' r='5.5' fill='rgba(51,65,92,0.22)'/>
+			        <circle cx='136' cy='" & LastY & "' r='3' fill='#ffffff' stroke='#33415c' stroke-width='1.8'/>
+			      </svg>
+			      <div class='h-ov'>" & HoverCols & "</div>
+			    </div>
+			  </div>
+			  <div class='skpi-bot'>
+			    <div class='stat'><span class='stat-lbl'>Tier OTD</span><span class='stat-val'>" & FORMAT(TopOTD, "0.0%") & "</span></div>
+			    <div class='stat'><span class='stat-lbl'>Avg Rating</span><span class='stat-val'>" & FORMAT(TopRat, "0.00") & " ★</span></div>
+			  </div>
+			</div>"
+		displayFolder: Dashboard (Drivers) Measures
+		lineageTag: 78214241-4bed-4795-a3b2-444d044f0de3
+
+	measure 'HTML TT - Driver Cohort' =
+			
+			VAR cName = IF(HASONEVALUE(drivers[employment_type]), SELECTEDVALUE(drivers[employment_type]) & " Tier", IF(HASONEVALUE(drivers[experience_years]), SELECTEDVALUE(drivers[experience_years]) & " Yrs Experience", "Workforce Cohort"))
+			VAR drv = [Active Drivers]
+			VAR ord = [Total Orders]
+			VAR otd = [OTD %]
+			VAR rat = [Avg Driver Rating]
+			VAR TopDrv = TOPN(3, VALUES(drivers[drivername]), [OTD %], DESC)
+			VAR MaxOtd = MAXX(TopDrv, [OTD %])
+			VAR DrvRows = CONCATENATEX(
+			    TopDrv,
+			    VAR dNm = drivers[drivername]
+			    VAR dOtd = [OTD %]
+			    VAR dOrd = [Total Orders]
+			    VAR pct = ROUND(DIVIDE(dOtd, MaxOtd, 0) * 100, 0)
+			    RETURN
+			    "<div class='hb-r'><span class='hb-n'>" & dNm & "</span><div class='hb-t'><div class='hb-f' style='width:" & pct & "%'></div></div><span class='hb-v'>" & FORMAT(dOtd, "0.0%") & " <b>(" & FORMAT(dOrd, "#,##0") & ")</b></span></div>",
+			    "",
+			    [OTD %], DESC
+			)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#001233;font-family:'Segoe UI',sans-serif;color:#fff;}
+			.tt{width:100%;height:100vh;padding:10px 12px;background:linear-gradient(145deg,#00245c,#001438,#000d24);border:1.5px solid #0466c8;border-top:4px solid #2286eb;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;}
+			.tt-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(151,157,172,0.22);padding-bottom:6px;gap:6px;}
+			.tt-m{font-size:14px;font-weight:700;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.tt-b{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(4,102,200,0.3);border:1px solid #0466c8;color:#93c5fd;white-space:nowrap;}
+			.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+			.kp{background:rgba(255,255,255,0.05);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:5px 4px;text-align:center;}
+			.kv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#ffffff;line-height:1.1;}
+			.kl{font-size:8px;font-weight:700;color:#979dac;text-transform:uppercase;margin-top:2px;}
+			.hubs{background:rgba(0,12,34,0.65);border:1px solid rgba(151,157,172,0.18);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;}
+			.hb-tlt{font-size:8.5px;font-weight:700;color:#93c5fd;letter-spacing:0.8px;text-transform:uppercase;}
+			.hb-r{display:grid;grid-template-columns:96px 1fr 78px;align-items:center;gap:6px;}
+			.hb-n{font-size:9.5px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+			.hb-t{height:6px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;}
+			.hb-f{height:100%;background:linear-gradient(90deg,#5c677d,#0466c8,#38bdf8);border-radius:4px;}
+			.hb-v{font-size:9.5px;color:#cbd5e1;text-align:right;white-space:nowrap;}
+			.hb-v b{color:#ffffff;}
+			.tt-f{font-size:9.5px;color:#979dac;display:flex;justify-content:space-between;align-items:center;}
+			.tt-f b{color:#93c5fd;font-weight:700;}
+			</style>
+			<div class='tt'>
+			  <div class='tt-h'><span class='tt-m'>" & cName & "</span><span class='tt-b'>COHORT VIEW</span></div>
+			  <div class='kgrid'>
+			    <div class='kp'><div class='kv'>" & FORMAT(drv, "#,##0") & "</div><div class='kl'>Drivers</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(ord, "#,##0") & "</div><div class='kl'>Orders</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(otd, "0.0%") & "</div><div class='kl'>OTD %</div></div>
+			    <div class='kp'><div class='kv'>" & FORMAT(rat, "0.00") & "★</div><div class='kl'>Rating</div></div>
+			  </div>
+			  <div class='hubs'>
+			    <div class='hb-tlt'>Top 3 Performers (OTD % &amp; Orders)</div>
+			    " & DrvRows & "
+			  </div>
+			  <div class='tt-f'><span>Avg Tenure: <b>" & FORMAT([Avg Driver Tenure], "0.0") & " yrs</b></span><span>Avg CSAT: <b>" & FORMAT([Avg CSAT Score], "0.00") & " ★</b></span></div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: 533733af-b636-4ca8-b1be-b59730c8757c
+
+	measure 'HTML TT - Driver' =
+			
+			VAR dName = SELECTEDVALUE(drivers[drivername], "Driver Roster")
+			VAR dType = SELECTEDVALUE(drivers[employment_type], "Mixed")
+			VAR dTier = SELECTEDVALUE(drivers[Driver Tier], "Standard")
+			VAR ten = [Avg Driver Tenure]
+			VAR rat = [Avg Driver Rating]
+			VAR ord = [Total Orders]
+			VAR otd = [OTD %]
+			VAR csat = [Avg CSAT Score]
+			VAR dash = ROUND(otd * 201.1, 1)
+			VAR ringClr = IF(dTier = "Top Star", "#34d399", IF(dTier = "Coaching", "#fb7185", "#2286eb"))
+			VAR Tbl = FILTER(ALLSELECTED(Dim_Date[YearMonthSort]), NOT ISBLANK([OTD %]))
+			VAR MinV = MINX(Tbl, [OTD %])
+			VAR MaxV = MAXX(Tbl, [OTD %])
+			VAR Rng = IF(MaxV = MinV, 1, MaxV - MinV)
+			VAR N = COUNTROWS(Tbl)
+			VAR MaxYM = MAXX(Tbl, Dim_Date[YearMonthSort])
+			VAR LastV = MAXX(FILTER(Tbl, Dim_Date[YearMonthSort] = MaxYM), [OTD %])
+			VAR LastY = ROUND(28 - DIVIDE(LastV - MinV, Rng) * 22, 1)
+			VAR Pts = CONCATENATEX(Tbl, ROUND(3 + DIVIDE(RANKX(Tbl, Dim_Date[YearMonthSort],, ASC, Dense) - 1, MAX(1, N - 1)) * 174, 1) & "," & ROUND(28 - DIVIDE([OTD %] - MinV, Rng) * 22, 1), " ", Dim_Date[YearMonthSort], ASC)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:#e8eef6;font-family:'Segoe UI',sans-serif;}
+			.bento{width:100%;height:100vh;display:grid;grid-template-columns:126px minmax(0,1fr);border-radius:12px;overflow:hidden;border:1.5px solid #0466c8;background:#f8fafd;}
+			.b-left{background:linear-gradient(160deg,#002855,#001438,#000d24);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;border-right:2px solid #0466c8;}
+			.b-badge{font-size:8px;font-weight:700;letter-spacing:0.8px;padding:3px 8px;border-radius:10px;background:rgba(4,102,200,0.35);border:1px solid #2286eb;color:#93c5fd;text-transform:uppercase;}
+			.ring-box{position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;}
+			.ring-svg{width:88px;height:88px;transform:rotate(-90deg);}
+			.ring-txt{position:absolute;text-align:center;}
+			.ring-val{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1;}
+			.ring-sub{font-size:8px;font-weight:700;color:#979dac;letter-spacing:0.5px;margin-top:2px;}
+			.b-foot{font-size:9px;color:#cbd5e1;text-align:center;}
+			.b-right{min-width:0;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#ffffff,#eef2f8);}
+			.r-head{border-bottom:1.5px solid #dce2ec;padding-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;}
+			.r-title{font-size:12px;font-weight:700;color:#001233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+			.r-shr{font-size:9.5px;font-weight:700;color:#023e7d;background:#e1e8f3;padding:2px 6px;border-radius:8px;white-space:nowrap;flex-shrink:0;}
+			.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+			.mc{background:#ffffff;border:1px solid #dce2ec;border-left:3px solid #0466c8;border-radius:7px;padding:4px 7px;min-width:0;}
+			.mc.alt{border-left-color:#33415c;}
+			.mv{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;color:#001233;line-height:1.1;}
+			.ml{font-size:7.5px;font-weight:700;color:#5c677d;text-transform:uppercase;letter-spacing:0.4px;}
+			.sp-wrap{background:#ffffff;border:1px solid #dce2ec;border-radius:8px;padding:5px 8px;min-width:0;}
+			.sp-lbl{font-size:7.5px;font-weight:700;color:#33415c;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px;display:flex;justify-content:space-between;}
+			.sp-svg{width:100%;height:30px;display:block;}
+			</style>
+			<div class='bento'>
+			  <div class='b-left'>
+			    <span class='b-badge'>" & dTier & "</span>
+			    <div class='ring-box'>
+			      <svg class='ring-svg' viewBox='0 0 84 84'>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='7'/>
+			        <circle cx='42' cy='42' r='32' fill='none' stroke='" & ringClr & "' stroke-width='7' stroke-linecap='round' stroke-dasharray='" & dash & " 201.1'/>
+			      </svg>
+			      <div class='ring-txt'><div class='ring-val'>" & FORMAT(otd, "0.0%") & "</div><div class='ring-sub'>DRIVER OTD</div></div>
+			    </div>
+			    <div class='b-foot'>Rating: <b style='color:#fff;'>" & FORMAT(rat, "0.0") & " ★</b></div>
+			  </div>
+			  <div class='b-right'>
+			    <div class='r-head'><span class='r-title'>" & dName & "</span><span class='r-shr'>" & dType & "</span></div>
+			    <div class='mgrid'>
+			      <div class='mc'><div class='mv'>" & FORMAT(ord, "#,##0") & "</div><div class='ml'>Orders</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT(ten, "0") & " yrs</div><div class='ml'>Experience</div></div>
+			      <div class='mc alt'><div class='mv'>" & FORMAT([Avg Delivery Hours], "0.0") & "h</div><div class='ml'>Avg Transit</div></div>
+			      <div class='mc'><div class='mv'>" & FORMAT(csat, "0.00") & "★</div><div class='ml'>Avg CSAT</div></div>
+			    </div>
+			    <div class='sp-wrap'>
+			      <div class='sp-lbl'><span>Monthly OTD % Trend</span><span>24M</span></div>
+			      <svg class='sp-svg' viewBox='0 0 180 32'>
+			        <defs><linearGradient id='sg_dr' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0466c8' stop-opacity='0.35'/><stop offset='100%' stop-color='#0466c8' stop-opacity='0'/></linearGradient></defs>
+			        <polygon points='3,32 " & Pts & " 177,32' fill='url(#sg_dr)'/>
+			        <polyline fill='none' stroke='#0466c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' points='" & Pts & "'/>
+			        <circle cx='177' cy='" & LastY & "' r='3' fill='#001845' stroke='#ffffff' stroke-width='1.2'/>
+			      </svg>
+			    </div>
+			  </div>
+			</div>"
+		displayFolder: TT_Measures
+		lineageTag: aea83ae2-9a32-442d-af95-97fc77b54279
+
+	measure 'HTML AI - Briefing' =
+			
+			VAR BestHubTbl = TOPN(1, VALUES(hubs[hubname]), [OTD %], DESC)
+			VAR BestHub = COALESCE(MAXX(BestHubTbl, hubs[hubname]), "N/A")
+			VAR BestHubOtd = CALCULATE([OTD %], hubs[hubname] = BestHub)
+			VAR TopCauseTbl = TOPN(1, FILTER(VALUES(orders[delay_reason]), NOT ISBLANK(orders[delay_reason]) && orders[delay_reason] <> ""), [Delayed Orders], DESC)
+			VAR TopCause = COALESCE(MAXX(TopCauseTbl, orders[delay_reason]), "None")
+			VAR TopCauseCnt = COALESCE(CALCULATE([Delayed Orders], orders[delay_reason] = TopCause), 0)
+			VAR TopUnitTbl = TOPN(1, VALUES(vehicles[vehicle_code]), [Vehicle Breakdowns], DESC)
+			VAR TopUnit = COALESCE(MAXX(TopUnitTbl, vehicles[vehicle_code]), "N/A")
+			VAR TopUnitBd = COALESCE(CALCULATE([Vehicle Breakdowns], vehicles[vehicle_code] = TopUnit), 0)
+			VAR TopTierTbl = TOPN(1, VALUES(drivers[employment_type]), [OTD %], DESC)
+			VAR TopTier = COALESCE(MAXX(TopTierTbl, drivers[employment_type]), "N/A")
+			VAR TopTierOtd = CALCULATE([OTD %], drivers[employment_type] = TopTier)
+			RETURN
+			"<style>
+			*{box-sizing:border-box;margin:0;padding:0;}
+			html,body{width:100%;height:100vh;overflow:hidden;background:transparent;font-family:'Segoe UI',sans-serif;color:#f8fafc;}
+			.ai-box{width:100%;height:100vh;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;}
+			.ai-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(151,157,172,0.18);padding-bottom:6px;}
+			.ai-st{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.8px;color:#93c5fd;text-transform:uppercase;}
+			.ai-dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8;}
+			.ai-gem{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(4,102,200,0.28);border:1px solid #0466c8;color:#cbd5e1;}
+			.ai-list{display:flex;flex-direction:column;gap:6px;}
+			.ai-row{background:rgba(255,255,255,0.04);border:1px solid rgba(151,157,172,0.15);border-left:3px solid #0466c8;border-radius:7px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;}
+			.ai-row.warn{border-left-color:#fb7185;}
+			.ai-row.good{border-left-color:#34d399;}
+			.ai-k{color:#cbd5e1;font-weight:600;}
+			.ai-v{color:#ffffff;font-weight:700;}
+			.ai-chips{display:flex;gap:6px;flex-wrap:wrap;}
+			.chip{font-size:9.5px;color:#93c5fd;background:rgba(4,102,200,0.18);border:1px solid rgba(4,102,200,0.45);padding:3px 9px;border-radius:12px;font-weight:600;}
+			</style>
+			<div class='ai-box'>
+			  <div class='ai-hdr'>
+			    <span class='ai-st'><span class='ai-dot'></span>Live Executive Intelligence</span>
+			    <span class='ai-gem'>GEMINI + 3D READY</span>
+			  </div>
+			  <div class='ai-list'>
+			    <div class='ai-row good'><span class='ai-k'>🏆 Top Performing Hub</span><span class='ai-v'>" & BestHub & " (" & FORMAT(BestHubOtd, "0.0%") & ")</span></div>
+			    <div class='ai-row warn'><span class='ai-k'>⚠️ #1 Delay Bottleneck</span><span class='ai-v'>" & TopCause & " (" & FORMAT(TopCauseCnt, "#,##0") & ")</span></div>
+			    <div class='ai-row warn'><span class='ai-k'>🚛 Critical Maintenance Unit</span><span class='ai-v'>" & TopUnit & " (" & FORMAT(TopUnitBd, "#,##0") & " breakdowns)</span></div>
+			    <div class='ai-row'><span class='ai-k'>👤 Highest OTD Workforce</span><span class='ai-v'>" & TopTier & " (" & FORMAT(TopTierOtd, "0.0%") & ")</span></div>
+			  </div>
+			  <div class='ai-chips'>
+			    <span class='chip'>✦ Ask: &quot;Why is Austin delayed?&quot;</span>
+			    <span class='chip'>✦ Ask: &quot;Compare Freightliner vs Sprinter&quot;</span>
+			  </div>
+			</div>"
+		displayFolder: HTML AI - Briefing Measure
+		lineageTag: 489442b0-5363-4fdc-8c3e-254977e48436
+
+	measure 'Drill Context Title' =
+			
+			VAR p1 = IF(ISFILTERED(Dim_Date[Month]), "Month: " & SELECTEDVALUE(Dim_Date[Month], "Multiple"), BLANK())
+			VAR p2 = IF(ISFILTERED(hubs[hubname]), "Hub: " & SELECTEDVALUE(hubs[hubname], "Multiple"), BLANK())
+			VAR p3 = IF(ISFILTERED(orders[delay_reason]), "Cause: " & SELECTEDVALUE(orders[delay_reason], "Multiple"), BLANK())
+			VAR p4 = IF(ISFILTERED(orders[Speed Tier]), "Tier: " & SELECTEDVALUE(orders[Speed Tier], "Multiple"), BLANK())
+			VAR p5 = IF(ISFILTERED(vehicles[vehicle_code]), "Unit: " & SELECTEDVALUE(vehicles[vehicle_code], "Multiple"), BLANK())
+			VAR p6 = IF(ISFILTERED(vehicles[vehicle_model]), "Model: " & SELECTEDVALUE(vehicles[vehicle_model], "Multiple"), BLANK())
+			VAR p7 = IF(ISFILTERED(drivers[drivername]), "Driver: " & SELECTEDVALUE(drivers[drivername], "Multiple"), BLANK())
+			VAR p8 = IF(ISFILTERED(drivers[employment_type]), "Type: " & SELECTEDVALUE(drivers[employment_type], "Multiple"), BLANK())
+			VAR p9 = IF(ISFILTERED(orders[vehicle_type]), "Fleet: " & SELECTEDVALUE(orders[vehicle_type], "Multiple"), BLANK())
+			VAR p10 = IF(ISFILTERED(drivers[experience_years]), "Experience of Driver: " & SELECTEDVALUE(drivers[experience_years], "Multiple") & " years",BLANK())
+			VAR Combined = CONCATENATEX(FILTER({p1,p2,p3,p4,p5,p6,p7,p8,p9,p10}, NOT ISBLANK([Value])), [Value], "  •  ")
+			RETURN IF(LEN(Combined) = 0, "All Orders (Unfiltered)", Combined)
+		displayFolder: Dynamic Context Measure
+		lineageTag: dfb84c59-3bb5-44d5-b71a-9242f80fd8d6
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

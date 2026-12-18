@@ -1,0 +1,76 @@
+table Dim_Date
+	lineageTag: fc9194d4-0d90-4592-9320-d8f2fea4aeb7
+
+	column Date
+		formatString: General Date
+		lineageTag: 3c685855-9469-483c-9c06-e1d423846951
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 45c35c78-5e5b-492e-afb0-99b1f88e579e
+			defaultHierarchy: LocalDateTable_d76b4130-8983-4eff-888a-c477234e40da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: ab00bcc2-3a88-49a8-b28b-651631bc9315
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 2ecb46cb-1b13-4c47-a762-2029299f9235
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 0bbd51d9-fc5b-400f-bf34-fd30568d5e0d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		formatString: 0
+		lineageTag: 17a5c637-9ada-4608-9ffe-cdddccf9a57c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: fbd4301c-3820-407b-be83-b9489210cf22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(MIN(orders[order_date]), MAX(orders[order_date])),
+				    "Year", YEAR([Date]),
+				    "Month No", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMM YYYY"),
+				    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Quarter", "Q" & QUARTER([Date])
+				)
+
+	annotation PBI_Id = 6f22692ffb7f4da7a2124f583da96b02
+

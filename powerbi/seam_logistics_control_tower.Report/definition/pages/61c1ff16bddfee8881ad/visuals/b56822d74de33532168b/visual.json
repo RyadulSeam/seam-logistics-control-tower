@@ -1,0 +1,377 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b56822d74de33532168b",
+  "position": {
+    "x": 1270.406852248394,
+    "y": 339.87152034261237,
+    "z": 18,
+    "height": 312.46252676659526,
+    "width": 649.593147751606,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "orders"
+                    }
+                  },
+                  "Property": "delay_reason"
+                }
+              },
+              "queryRef": "orders.delay_reason",
+              "nativeQueryRef": "delay_reason"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Delayed Orders"
+                }
+              },
+              "queryRef": "_Measures.Delayed Orders",
+              "nativeQueryRef": "Delayed Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Delivery Hours"
+                }
+              },
+              "queryRef": "_Measures.Avg Delivery Hours",
+              "nativeQueryRef": "Avg Delivery Hours"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "orders"
+                  }
+                },
+                "Property": "delay_reason"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\"name\": \"dataset\"},\n  \"transform\": [\n    {\"filter\": \"datum.delay_reason != null && datum.delay_reason != ''''\"}\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"top\": 12, \"right\": 56, \"bottom\": 10, \"left\": 10},\n  \"config\": {\n    \"background\": \"transparent\",\n    \"view\": {\"stroke\": null},\n    \"font\": \"Segoe UI\"\n  },\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"delay_reason\",\n      \"type\": \"nominal\",\n      \"sort\": {\"field\": \"Delayed Orders\", \"order\": \"descending\"},\n      \"axis\": {\n        \"title\": null,\n        \"domain\": false,\n        \"ticks\": false,\n        \"labelColor\": \"#001233\",\n        \"labelFontSize\": 12.5,\n        \"labelFontWeight\": 600,\n        \"labelLimit\": 200,\n        \"labelPadding\": 10\n      }\n    },\n    \"x\": {\n      \"field\": \"Delayed Orders\",\n      \"type\": \"quantitative\",\n      \"axis\": null\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"height\": {\"band\": 0.64},\n        \"cornerRadiusTopRight\": 8,\n        \"cornerRadiusBottomRight\": 8,\n        \"color\": {\n          \"gradient\": \"linear\",\n          \"x1\": 0, \"y1\": 0, \"x2\": 1, \"y2\": 0,\n          \"stops\": [\n            {\"offset\": 0, \"color\": \"#979dac\"},\n            {\"offset\": 0.5, \"color\": \"#0353a4\"},\n            {\"offset\": 1, \"color\": \"#001845\"}\n          ]\n        }\n      },\n      \"encoding\": {\n        \"opacity\": {\n          \"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.35},\n          \"value\": 1\n        },\n        \"tooltip\": [\n          {\"field\": \"delay_reason\", \"type\": \"nominal\", \"title\": \"Delay Cause\"},\n          {\"field\": \"Delayed Orders\", \"type\": \"quantitative\", \"format\": \",.0f\"},\n          {\"field\": \"Avg Delivery Hours\", \"type\": \"quantitative\", \"title\": \"Avg Hours\", \"format\": \".1f\"}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"dx\": 8,\n        \"fontSize\": 12.5,\n        \"fontWeight\": 700,\n        \"color\": \"#001233\"\n      },\n      \"encoding\": {\n        \"opacity\": {\n          \"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.35},\n          \"value\": 1\n        },\n        \"text\": {\"field\": \"Delayed Orders\", \"type\": \"quantitative\", \"format\": \",.0f\"}\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "282D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "618D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a536a34d14f0435f3891'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f0d4e5a6c2295e712d70",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "orders"
+              }
+            },
+            "Property": "delay_reason"
+          }
+        },
+        "type": "TopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "o",
+                        "Entity": "orders",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "_",
+                        "Entity": "_Measures",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "o"
+                            }
+                          },
+                          "Property": "delay_reason"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "_"
+                              }
+                            },
+                            "Property": "Delayed Orders"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 7
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "o",
+              "Entity": "orders",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "o"
+                          }
+                        },
+                        "Property": "delay_reason"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "0905afbeae3306072e4e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Delayed Orders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b9ea3b3128dffcdb5c07",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Delivery Hours"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

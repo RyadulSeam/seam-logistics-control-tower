@@ -1,0 +1,280 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "70b615ec6ce13e01c189",
+  "position": {
+    "x": 1037.9517190929041,
+    "y": 342.70665691294806,
+    "z": 2006,
+    "height": 300.57059253840526,
+    "width": 853.9575713240672,
+    "tabOrder": 2006
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vehicles"
+                    }
+                  },
+                  "Property": "vehicle_code"
+                }
+              },
+              "queryRef": "vehicles.vehicle_code",
+              "nativeQueryRef": "vehicle_code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vehicles"
+                    }
+                  },
+                  "Property": "vehicle_model"
+                }
+              },
+              "queryRef": "vehicles.vehicle_model",
+              "nativeQueryRef": "vehicle_model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vehicles"
+                    }
+                  },
+                  "Property": "vehicle_status"
+                }
+              },
+              "queryRef": "vehicles.vehicle_status",
+              "nativeQueryRef": "vehicle_status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Vehicle Age"
+                }
+              },
+              "queryRef": "_Measures.Avg Vehicle Age",
+              "nativeQueryRef": "Avg Vehicle Age"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Vehicle Breakdowns"
+                }
+              },
+              "queryRef": "_Measures.Vehicle Breakdowns",
+              "nativeQueryRef": "Vehicle Breakdowns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Orders"
+                }
+              },
+              "queryRef": "_Measures.Total Orders",
+              "nativeQueryRef": "Total Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD %"
+                }
+              },
+              "queryRef": "_Measures.OTD %",
+              "nativeQueryRef": "OTD %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vehicles"
+                  }
+                },
+                "Property": "vehicle_code"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\"name\": \"dataset\"},\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"top\": 14, \"right\": 26, \"bottom\": 12, \"left\": 14},\n  \"config\": {\n    \"background\": \"transparent\",\n    \"view\": {\"stroke\": null},\n    \"font\": \"Segoe UI\",\n    \"axis\": {\"labelColor\": \"#5c677d\", \"labelFontSize\": 10.5, \"labelFontWeight\": 600, \"titleColor\": \"#001845\", \"titleFontSize\": 11, \"titleFontWeight\": 700, \"domainColor\": \"#cbd5e1\", \"tickColor\": \"transparent\", \"gridColor\": \"#eef2f7\"}\n  },\n  \"layer\": [\n    {\n      \"mark\": {\"type\": \"rule\", \"strokeDash\": [4, 4], \"stroke\": \"#94a3b8\", \"strokeWidth\": 1.2},\n      \"encoding\": {\"x\": {\"aggregate\": \"mean\", \"field\": \"Avg Vehicle Age\", \"type\": \"quantitative\"}}\n    },\n    {\n      \"mark\": {\"type\": \"rule\", \"strokeDash\": [4, 4], \"stroke\": \"#94a3b8\", \"strokeWidth\": 1.2},\n      \"encoding\": {\"y\": {\"aggregate\": \"mean\", \"field\": \"Vehicle Breakdowns\", \"type\": \"quantitative\"}}\n    },\n    {\n      \"mark\": {\"type\": \"circle\", \"stroke\": \"#ffffff\", \"strokeWidth\": 1.8},\n      \"encoding\": {\n        \"x\": {\"field\": \"Avg Vehicle Age\", \"type\": \"quantitative\", \"scale\": {\"zero\": false, \"padding\": 16}, \"axis\": {\"title\": \"Vehicle Age (Years)\"}},\n        \"y\": {\"field\": \"Vehicle Breakdowns\", \"type\": \"quantitative\", \"scale\": {\"zero\": false, \"padding\": 16}, \"axis\": {\"title\": \"Breakdown Count\"}},\n        \"size\": {\"field\": \"Total Orders\", \"type\": \"quantitative\", \"scale\": {\"range\": [90, 420]}, \"legend\": null},\n        \"color\": {\n          \"field\": \"vehicle_status\",\n          \"type\": \"nominal\",\n          \"scale\": {\"domain\": [\"Active\", \"Maintenance\"], \"range\": [\"#0466c8\", \"#e11d48\"]},\n          \"legend\": {\"orient\": \"top\", \"title\": null, \"labelColor\": \"#001233\", \"labelFontSize\": 12, \"labelFontWeight\": 700}\n        },\n        \"opacity\": {\"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.25}, \"value\": 0.9},\n        \"tooltip\": [\n          {\"field\": \"vehicle_code\", \"type\": \"nominal\", \"title\": \"Unit\"},\n          {\"field\": \"vehicle_model\", \"type\": \"nominal\", \"title\": \"Model\"},\n          {\"field\": \"vehicle_status\", \"type\": \"nominal\", \"title\": \"Status\"},\n          {\"field\": \"Avg Vehicle Age\", \"type\": \"quantitative\", \"title\": \"Age (Yrs)\", \"format\": \".1f\"},\n          {\"field\": \"Vehicle Breakdowns\", \"type\": \"quantitative\", \"title\": \"Breakdowns\"},\n          {\"field\": \"OTD %\", \"type\": \"quantitative\", \"format\": \".1%\"}\n        ]\n      }\n    },\n    {\n      \"transform\": [{\"filter\": \"datum[''Vehicle Breakdowns''] >= 20 || datum.vehicle_status == ''Maintenance''\"}],\n      \"mark\": {\"type\": \"text\", \"dy\": -12, \"fontSize\": 10.5, \"fontWeight\": 700, \"color\": \"#001233\"},\n      \"encoding\": {\n        \"x\": {\"field\": \"Avg Vehicle Age\", \"type\": \"quantitative\", \"scale\": {\"zero\": false, \"padding\": 16}},\n        \"y\": {\"field\": \"Vehicle Breakdowns\", \"type\": \"quantitative\", \"scale\": {\"zero\": false, \"padding\": 16}},\n        \"text\": {\"field\": \"vehicle_code\"}\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "271D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "822D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'0bf3ca300020c437b034'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

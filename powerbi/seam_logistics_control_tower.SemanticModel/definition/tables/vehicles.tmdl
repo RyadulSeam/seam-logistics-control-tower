@@ -1,0 +1,108 @@
+table vehicles
+	lineageTag: 516252e4-cb64-493c-b0a4-a0d19f3b94d3
+
+	column purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13831e70-c311-4384-a3d2-6c7764ec2540
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 0573cf72-873e-403f-a4c8-c3deda3ad604
+			defaultHierarchy: LocalDateTable_d0efdc75-9f49-425f-a7e4-366a6a5f29c6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vehicle_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3167e90a-d3ed-4f95-9c63-13d7f3346a53
+		summarizeBy: sum
+		sourceColumn: vehicle_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_model
+		dataType: string
+		lineageTag: fd509edd-8f90-4975-bb40-b23c70a910c5
+		summarizeBy: none
+		sourceColumn: vehicle_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_status
+		dataType: string
+		lineageTag: 5076351b-cf3e-4a1c-aaab-22d203128f0a
+		summarizeBy: none
+		sourceColumn: vehicle_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column breakdown
+		dataType: int64
+		formatString: 0
+		lineageTag: ae6825c2-56dc-4280-955e-5be02f95b9d8
+		summarizeBy: sum
+		sourceColumn: breakdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column maintenance_count_alert
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a99843c-6ed1-4a9a-a908-2818c51217d1
+		summarizeBy: sum
+		sourceColumn: maintenance_count_alert
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_code
+		dataType: string
+		lineageTag: 4fbe8b5d-86bd-48ef-bc90-d65b8aba7329
+		summarizeBy: none
+		sourceColumn: vehicle_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vehicle Age Years' =
+			
+			VAR MaxDataDate = CALCULATE(MAX(orders[order_date]), ALL(orders))
+			RETURN DIVIDE(DATEDIFF(vehicles[purchase_date], MaxDataDate, DAY), 365.25, 0)
+		lineageTag: 942c11d2-bd38-4625-abb7-92f47429f492
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fleet Risk Tier' =
+			
+			SWITCH(
+			    TRUE(),
+			    vehicles[maintenance_count_alert] = 1 || vehicles[breakdown] >= 20, "Critical",
+			    vehicles[breakdown] >= 12 || vehicles[vehicle_status] = "Maintenance", "Elevated",
+			    "Healthy"
+			)
+		lineageTag: 67c737e2-94f4-4b76-afce-bbbbd9ce7df2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vehicles = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\seam-logistics-control-tower\data\cleaned\vehicles.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"purchase_date", type text}, {"vehicle_id", Int64.Type}, {"vehicle_model", type text}, {"vehicle_status", type text}, {"breakdown", Int64.Type}, {"maintenance_count_alert", Int64.Type}, {"vehicle_code", type text}}),
+				  #"Filtered rows" = Table.SelectRows(#"Changed column type", each [vehicle_id] <> null and [vehicle_id] <> ""),
+				  #"Changed column type with locale" = Table.TransformColumnTypes(#"Filtered rows", {{"purchase_date", type date}}, "kw-GB")
+				in
+				  #"Changed column type with locale"
+
+	annotation PBI_ResultType = Table
+

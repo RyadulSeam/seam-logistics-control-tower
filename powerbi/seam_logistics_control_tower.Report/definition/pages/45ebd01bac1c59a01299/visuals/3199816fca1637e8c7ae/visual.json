@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "3199816fca1637e8c7ae",
+  "position": {
+    "x": 155.90343818580834,
+    "y": 351.13386978785661,
+    "z": 6001,
+    "height": 307.59326993416238,
+    "width": 837.10314557425011,
+    "tabOrder": 6001
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "drivers"
+                    }
+                  },
+                  "Property": "employment_type"
+                }
+              },
+              "queryRef": "drivers.employment_type",
+              "nativeQueryRef": "employment_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD %"
+                }
+              },
+              "queryRef": "_Measures.OTD %",
+              "nativeQueryRef": "OTD %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Active Drivers"
+                }
+              },
+              "queryRef": "_Measures.Active Drivers",
+              "nativeQueryRef": "Active Drivers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Orders"
+                }
+              },
+              "queryRef": "_Measures.Total Orders",
+              "nativeQueryRef": "Total Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Driver Rating"
+                }
+              },
+              "queryRef": "_Measures.Avg Driver Rating",
+              "nativeQueryRef": "Avg Driver Rating"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "drivers"
+                  }
+                },
+                "Property": "employment_type"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\"name\": \"dataset\"},\n  \"transform\": [\n    {\"calculate\": \"format(datum[''OTD %''], ''.1%'') + '' OTD''\", \"as\": \"otd_lbl\"},\n    {\"calculate\": \"datum[''Active Drivers''] + '' drvs  •  '' + format(datum[''Avg Driver Rating''], ''.2f'') + '' ★''\", \"as\": \"meta_lbl\"}\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": {\"top\": 22, \"right\": 20, \"bottom\": 22, \"left\": 10},\n  \"config\": {\"background\": \"transparent\", \"view\": {\"stroke\": null}, \"font\": \"Segoe UI\"},\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"employment_type\",\n      \"type\": \"nominal\",\n      \"sort\": {\"field\": \"OTD %\", \"order\": \"descending\"},\n      \"axis\": {\"title\": null, \"domain\": false, \"ticks\": false, \"labelColor\": \"#001233\", \"labelFontSize\": 14, \"labelFontWeight\": 700, \"labelPadding\": 14}\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\"type\": \"bar\", \"height\": 46, \"cornerRadius\": 10, \"fill\": \"#f1f5f9\"},\n      \"encoding\": {\"x\": {\"datum\": 1.25, \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 1.25]}, \"axis\": null}}\n    },\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"height\": 46,\n        \"cornerRadius\": 10,\n        \"color\": {\"gradient\": \"linear\", \"x1\": 0, \"y1\": 0, \"x2\": 1, \"y2\": 0, \"stops\": [{\"offset\": 0, \"color\": \"#0353a4\"}, {\"offset\": 1, \"color\": \"#001233\"}]}\n      },\n      \"encoding\": {\n        \"x\": {\"field\": \"OTD %\", \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 1.25]}, \"axis\": null},\n        \"opacity\": {\"condition\": {\"test\": \"datum.__selected__ == ''off''\", \"value\": 0.35}, \"value\": 1},\n        \"tooltip\": [\n          {\"field\": \"employment_type\", \"type\": \"nominal\", \"title\": \"Tier\"},\n          {\"field\": \"Active Drivers\", \"type\": \"quantitative\", \"title\": \"Drivers\"},\n          {\"field\": \"Total Orders\", \"type\": \"quantitative\", \"format\": \",.0f\"},\n          {\"field\": \"OTD %\", \"type\": \"quantitative\", \"format\": \".1%\"},\n          {\"field\": \"Avg Driver Rating\", \"type\": \"quantitative\", \"title\": \"Avg Rating\", \"format\": \".2f\"}\n        ]\n      }\n    },\n    {\n      \"mark\": {\"type\": \"text\", \"align\": \"left\", \"baseline\": \"middle\", \"dx\": 16, \"fontSize\": 14, \"fontWeight\": 700, \"color\": \"#ffffff\"},\n      \"encoding\": {\"x\": {\"value\": 0}, \"text\": {\"field\": \"otd_lbl\"}}\n    },\n    {\n      \"mark\": {\"type\": \"text\", \"align\": \"right\", \"baseline\": \"middle\", \"dx\": -16, \"fontSize\": 13, \"fontWeight\": 700, \"color\": \"#001233\"},\n      \"encoding\": {\"x\": {\"datum\": 1.25, \"type\": \"quantitative\"}, \"text\": {\"field\": \"meta_lbl\"}}\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "278D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "805D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'37fbcaaa29d52b741b03'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
