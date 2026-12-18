@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seam Analytics | US Logistics Control Tower</title>
+  <link rel="stylesheet" href="./app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="nav-rail">
+      <div class="brand-emblem" title="Seam Analytics">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M16 4 L27 10 L27 22 L16 28 L5 22 L5 10 Z" />
+          <path d="M5 10 L16 16 L27 10 M16 16 L16 28" />
+        </svg>
+      </div>
+      <div class="rail-divider"></div>
+
+      <button class="rail-btn active" id="nav-3d" data-tab="3d">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>3D TWIN</span>
+      </button>
+
+      <button class="rail-btn" id="nav-ai" data-tab="ai">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
+        </svg>
+        <span>AI COPILOT</span>
+      </button>
+
+      <div class="rail-spacer"></div>
+      <div class="rail-badge">
+        <span class="pulse-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <div class="brand-title-row">
+            <h1>SEAM ANALYTICS</h1>
+            <span class="v-div"></span>
+            <span class="brand-sub">US LOGISTICS CONTROL TOWER</span>
+          </div>
+          <div class="page-pill">
+            <span class="pill-dot"></span>
+            <span id="active-route-label">05 // 3D TEXAS OPERATIONS WORLD</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="theme-switch" role="group" aria-label="Environment Mode">
+            <button id="btn-day" class="mode-btn active" type="button">☀️ Day</button>
+            <button id="btn-night" class="mode-btn" type="button">🌙 Night</button>
+          </div>
+          <div class="hub-tag">TEXAS NETWORK • 6 CITIES</div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: 3D OPERATIONS TWIN -->
+      <section id="view-3d" class="view-panel active">
+        <div class="kpi-strip">
+          <div class="kpi-card kpi-hero">
+            <div class="kpi-top"><span>NETWORK OTD %</span><span class="kpi-chip">SLA ≥ 92%</span></div>
+            <div class="kpi-num" id="kpi-otd">--%</div>
+            <div class="kpi-sub">Across <b id="kpi-delivered">--</b> delivered orders</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>TOTAL ORDERS</span><span class="kpi-chip">24M FLOW</span></div>
+            <div class="kpi-num" id="kpi-orders">--</div>
+            <div class="kpi-sub">Avg <b id="kpi-daily">--</b> orders/day</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>FLEET HEALTH</span><span class="kpi-chip">45 UNITS</span></div>
+            <div class="kpi-num" id="kpi-fleet">-- / --</div>
+            <div class="kpi-sub"><b id="kpi-alerts">--</b> units in maintenance</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>WORKFORCE &amp; CSAT</span><span class="kpi-chip">TX OPS</span></div>
+            <div class="kpi-num" id="kpi-drivers">--</div>
+            <div class="kpi-sub">Customer CSAT <b id="kpi-csat">--</b> ★</div>
+          </div>
+        </div>
+
+        <div class="viewport-card">
+          <div id="canvas-3d"></div>
+          <div id="labels-3d"></div>
+          <div id="hover-tooltip" class="hover-tip hidden"></div>
+
+          <div class="overlay-panel left-feed" id="fleet-feed-panel">
+            <div class="op-head">
+              <span>LIVE FLEET &amp; CITY HUBS</span>
+              <span class="op-badge" id="feed-count">6 HUBS</span>
+            </div>
+            <div class="op-section-lbl">Texas Cities (Click to Zoom)</div>
+            <div id="hub-quick-list" class="quick-list"></div>
+            <div class="op-section-lbl" style="margin-top:8px;">Critical Maintenance Watchlist</div>
+            <div id="alert-fleet-list" class="quick-list"></div>
+          </div>
+
+          <div class="overlay-panel inspector hidden" id="inspector-card">
+            <div class="insp-head">
+              <div>
+                <span class="insp-type" id="insp-type">HUB TELEMETRY</span>
+                <h3 id="insp-title">Dallas Main Hub</h3>
+              </div>
+              <button class="insp-close" id="insp-close" title="Close">✕</button>
+            </div>
+            <div class="insp-gauge-row">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 84 84" width="84" height="84">
+                  <circle cx="42" cy="42" r="32" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="7"/>
+                  <circle id="insp-ring" cx="42" cy="42" r="32" fill="none" stroke="#0466c8" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 201.1" transform="rotate(-90 42 42)"/>
+                </svg>
+                <div class="ring-center">
+                  <strong id="insp-ring-val">--%</strong>
+                  <small id="insp-ring-lbl">OTD</small>
+                </div>
+              </div>
+              <div class="insp-meta" id="insp-meta"></div>
+            </div>
+            <div class="insp-bar-wrap">
+              <div class="insp-bar-lbl"><span id="insp-bar-title">Capacity Utilization</span><b id="insp-bar-pct">0%</b></div>
+              <div class="insp-track"><div class="insp-fill" id="insp-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="controls-dock">
+            <button id="btn-play" class="ctrl-btn primary" type="button">⏸ Pause</button>
+            <button id="btn-speed" class="ctrl-btn" type="button">⚡ 1x Speed</button>
+            <button id="btn-reset" class="ctrl-btn" type="button">🎯 Texas Overview</button>
+            <span class="ctrl-sep"></span>
+            <button id="btn-cam-dfw" class="ctrl-btn subtle" type="button">Dallas City</button>
+            <button id="btn-cam-hou" class="ctrl-btn subtle" type="button">Houston Port</button>
+            <button id="btn-cam-west" class="ctrl-btn subtle" type="button">El Paso West</button>
+          </div>
+
+          <div class="legend-dock">
+            <span><i class="dot opt"></i>Optimal (≥80.5%)</span>
+            <span><i class="dot stb"></i>Active (79–80.5%)</span>
+            <span><i class="dot alt"></i>Alert / Maint (&lt;79%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SEAM AI COPILOT -->
+      <section id="view-ai" class="view-panel">
+        <div class="ai-layout">
+          <aside class="ai-sidebar">
+            <div class="ai-card-hdr">
+              <div class="ai-brand-row">
+                <span class="ai-spark-badge">✦ SEAM AI</span>
+                <span class="engine-pill">Executive Copilot</span>
+              </div>
+              <h2>Operations Intelligence</h2>
+              <p>Ask natural questions about Texas hubs, individual trucks (e.g. FT-010), drivers (e.g. Karen Smith), or SLA trends. Instant live metrics &amp; interactive visuals.</p>
+            </div>
+
+            <div class="ai-prompts-hdr">Executive Quick Prompts</div>
+            <div class="ai-prompt-list" id="ai-prompt-list">
+              <button class="prompt-chip" data-q="Which Texas hub has the worst bottleneck and why?">📍 Which Texas hub has the worst bottleneck?</button>
+              <button class="prompt-chip" data-q="Which vehicles are at critical breakdown risk right now? Compare models.">🚛 Show critical breakdown units &amp; model reliability</button>
+              <button class="prompt-chip" data-q="Compare Contract vs Full-time vs Part-time drivers with a chart.">👤 Compare Contract vs Full-time driver OTD</button>
+              <button class="prompt-chip" data-q="Show the 24-month OTD % trend and identify our weakest month.">📈 Show 24-month OTD % trend</button>
+              <button class="prompt-chip" data-q="How do >48h delivery delays impact customer satisfaction (CSAT)?">⭐ Impact of &gt;48h delays on CSAT</button>
+              <button class="prompt-chip" data-q="Give me a 3-point CEO action plan to lift OTD above 85%.">🎯 3-Point CEO Plan to lift OTD &gt; 85%</button>
+            </div>
+          </aside>
+
+          <div class="ai-chat-card">
+            <div class="ai-chat-top">
+              <div class="chat-top-title">
+                <span class="pulse-dot"></span>
+                <strong>SEAM AI ANALYST</strong>
+                <span>• Grounded on 27,979 Texas Orders</span>
+              </div>
+              <button id="btn-clear-chat" class="clear-btn" type="button">Clear Chat</button>
+            </div>
+
+            <div id="ai-messages" class="ai-messages"></div>
+
+            <form id="ai-form" class="ai-input-bar">
+              <input id="ai-input" type="text" placeholder="Ask Seam AI (e.g. 'Tell me about FT-010', 'How is Austin Hub?', or 'No chart: best driver')..." autocomplete="off" />
+              <button id="ai-send" type="submit" class="send-btn">Ask Seam AI ✦</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./twin3d.js"></script>
+  <script type="module" src="./ai_copilot.js"></script>
+</body>
+</html>

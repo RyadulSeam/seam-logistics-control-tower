@@ -1,0 +1,1394 @@
+{
+  "summary": {
+    "total_orders": 27979,
+    "delivered_orders": 27727,
+    "otd_pct": 79.6,
+    "delay_rate_pct": 20.4,
+    "avg_delivery_hours": 35.8,
+    "avg_hub_proc_hours": 1.97,
+    "avg_csat": 4.17,
+    "active_hubs": 6,
+    "total_hub_capacity": 1380,
+    "active_vehicles": 33,
+    "maintenance_vehicles": 12,
+    "total_vehicles": 45,
+    "active_drivers": 55
+  },
+  "hubs": [
+    {
+      "hubname": "Dallas Main Hub",
+      "hub_capacity": 250,
+      "total_orders": 7345,
+      "avg_daily_orders": 10.0,
+      "otd_pct": 79.6,
+      "delay_rate_pct": 20.4,
+      "avg_proc_hours": 1.95,
+      "avg_delivery_hours": 35.8,
+      "avg_csat": 4.17,
+      "lat": 32.7767,
+      "lon": -96.797
+    },
+    {
+      "hubname": "Houston Hub",
+      "hub_capacity": 380,
+      "total_orders": 6875,
+      "avg_daily_orders": 9.4,
+      "otd_pct": 79.9,
+      "delay_rate_pct": 20.1,
+      "avg_proc_hours": 1.99,
+      "avg_delivery_hours": 35.8,
+      "avg_csat": 4.17,
+      "lat": 29.7604,
+      "lon": -95.3698
+    },
+    {
+      "hubname": "Austin Hub",
+      "hub_capacity": 220,
+      "total_orders": 4065,
+      "avg_daily_orders": 5.6,
+      "otd_pct": 78.7,
+      "delay_rate_pct": 21.3,
+      "avg_proc_hours": 1.98,
+      "avg_delivery_hours": 35.5,
+      "avg_csat": 4.15,
+      "lat": 30.2672,
+      "lon": -97.7431
+    },
+    {
+      "hubname": "San Antonio Hub",
+      "hub_capacity": 200,
+      "total_orders": 3721,
+      "avg_daily_orders": 5.1,
+      "otd_pct": 79.5,
+      "delay_rate_pct": 20.5,
+      "avg_proc_hours": 1.96,
+      "avg_delivery_hours": 35.8,
+      "avg_csat": 4.16,
+      "lat": 29.4241,
+      "lon": -98.4936
+    },
+    {
+      "hubname": "Fort Worth Hub",
+      "hub_capacity": 180,
+      "total_orders": 3255,
+      "avg_daily_orders": 4.5,
+      "otd_pct": 78.9,
+      "delay_rate_pct": 21.1,
+      "avg_proc_hours": 1.97,
+      "avg_delivery_hours": 36.5,
+      "avg_csat": 4.17,
+      "lat": 32.7555,
+      "lon": -97.3308
+    },
+    {
+      "hubname": "El Paso Hub",
+      "hub_capacity": 150,
+      "total_orders": 2718,
+      "avg_daily_orders": 3.7,
+      "otd_pct": 81.2,
+      "delay_rate_pct": 18.8,
+      "avg_proc_hours": 1.99,
+      "avg_delivery_hours": 35.2,
+      "avg_csat": 4.19,
+      "lat": 31.7619,
+      "lon": -106.485
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_code": "FT-001",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 2.4,
+      "total_orders": 787,
+      "otd_pct": 80.9,
+      "avg_delivery_hours": 34.8
+    },
+    {
+      "vehicle_code": "FT-002",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Maintenance",
+      "breakdown": 25,
+      "maintenance_count_alert": 1,
+      "age_years": 5.2,
+      "total_orders": 681,
+      "otd_pct": 77.2,
+      "avg_delivery_hours": 37.1
+    },
+    {
+      "vehicle_code": "FT-003",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 11,
+      "maintenance_count_alert": 0,
+      "age_years": 2.2,
+      "total_orders": 768,
+      "otd_pct": 79.0,
+      "avg_delivery_hours": 37.0
+    },
+    {
+      "vehicle_code": "FT-004",
+      "vehicle_model": "Chevrolet Express",
+      "vehicle_status": "Active",
+      "breakdown": 7,
+      "maintenance_count_alert": 0,
+      "age_years": 4.1,
+      "total_orders": 317,
+      "otd_pct": 81.3,
+      "avg_delivery_hours": 34.6
+    },
+    {
+      "vehicle_code": "FT-005",
+      "vehicle_model": "Chevrolet Silverado",
+      "vehicle_status": "Maintenance",
+      "breakdown": 11,
+      "maintenance_count_alert": 1,
+      "age_years": 3.2,
+      "total_orders": 1274,
+      "otd_pct": 79.5,
+      "avg_delivery_hours": 35.8
+    },
+    {
+      "vehicle_code": "FT-006",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 15,
+      "maintenance_count_alert": 0,
+      "age_years": 4.1,
+      "total_orders": 304,
+      "otd_pct": 81.1,
+      "avg_delivery_hours": 33.4
+    },
+    {
+      "vehicle_code": "FT-007",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Active",
+      "breakdown": 13,
+      "maintenance_count_alert": 0,
+      "age_years": 4.9,
+      "total_orders": 714,
+      "otd_pct": 78.3,
+      "avg_delivery_hours": 35.6
+    },
+    {
+      "vehicle_code": "FT-008",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 4.9,
+      "total_orders": 811,
+      "otd_pct": 80.0,
+      "avg_delivery_hours": 37.6
+    },
+    {
+      "vehicle_code": "FT-009",
+      "vehicle_model": "Isuzu NPR",
+      "vehicle_status": "Active",
+      "breakdown": 17,
+      "maintenance_count_alert": 0,
+      "age_years": 5.8,
+      "total_orders": 655,
+      "otd_pct": 77.6,
+      "avg_delivery_hours": 35.5
+    },
+    {
+      "vehicle_code": "FT-010",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 28,
+      "maintenance_count_alert": 0,
+      "age_years": 5.0,
+      "total_orders": 839,
+      "otd_pct": 79.2,
+      "avg_delivery_hours": 35.5
+    },
+    {
+      "vehicle_code": "FT-011",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 15,
+      "maintenance_count_alert": 0,
+      "age_years": 3.6,
+      "total_orders": 309,
+      "otd_pct": 80.6,
+      "avg_delivery_hours": 36.2
+    },
+    {
+      "vehicle_code": "FT-012",
+      "vehicle_model": "International DuraStar",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 1.3,
+      "total_orders": 771,
+      "otd_pct": 80.9,
+      "avg_delivery_hours": 34.2
+    },
+    {
+      "vehicle_code": "FT-013",
+      "vehicle_model": "Isuzu NPR",
+      "vehicle_status": "Active",
+      "breakdown": 13,
+      "maintenance_count_alert": 0,
+      "age_years": 3.5,
+      "total_orders": 848,
+      "otd_pct": 81.0,
+      "avg_delivery_hours": 36.3
+    },
+    {
+      "vehicle_code": "FT-014",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 10,
+      "maintenance_count_alert": 0,
+      "age_years": 5.1,
+      "total_orders": 0,
+      "otd_pct": 0.0,
+      "avg_delivery_hours": 0.0
+    },
+    {
+      "vehicle_code": "FT-015",
+      "vehicle_model": "Chevrolet Silverado",
+      "vehicle_status": "Active",
+      "breakdown": 15,
+      "maintenance_count_alert": 0,
+      "age_years": 1.8,
+      "total_orders": 825,
+      "otd_pct": 79.5,
+      "avg_delivery_hours": 36.6
+    },
+    {
+      "vehicle_code": "FT-016",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 10,
+      "maintenance_count_alert": 0,
+      "age_years": 4.0,
+      "total_orders": 736,
+      "otd_pct": 78.7,
+      "avg_delivery_hours": 35.8
+    },
+    {
+      "vehicle_code": "FT-017",
+      "vehicle_model": "Chevrolet Express",
+      "vehicle_status": "Active",
+      "breakdown": 3,
+      "maintenance_count_alert": 0,
+      "age_years": 1.8,
+      "total_orders": 812,
+      "otd_pct": 78.6,
+      "avg_delivery_hours": 37.6
+    },
+    {
+      "vehicle_code": "FT-018",
+      "vehicle_model": "Ram ProMaster",
+      "vehicle_status": "Active",
+      "breakdown": 7,
+      "maintenance_count_alert": 0,
+      "age_years": 1.9,
+      "total_orders": 797,
+      "otd_pct": 78.9,
+      "avg_delivery_hours": 34.6
+    },
+    {
+      "vehicle_code": "FT-019",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Active",
+      "breakdown": 14,
+      "maintenance_count_alert": 0,
+      "age_years": 4.0,
+      "total_orders": 757,
+      "otd_pct": 81.4,
+      "avg_delivery_hours": 34.6
+    },
+    {
+      "vehicle_code": "FT-020",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Maintenance",
+      "breakdown": 24,
+      "maintenance_count_alert": 1,
+      "age_years": 6.8,
+      "total_orders": 670,
+      "otd_pct": 81.9,
+      "avg_delivery_hours": 34.9
+    },
+    {
+      "vehicle_code": "FT-021",
+      "vehicle_model": "International DuraStar",
+      "vehicle_status": "Active",
+      "breakdown": 7,
+      "maintenance_count_alert": 0,
+      "age_years": 4.1,
+      "total_orders": 795,
+      "otd_pct": 79.1,
+      "avg_delivery_hours": 35.1
+    },
+    {
+      "vehicle_code": "FT-022",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Maintenance",
+      "breakdown": 3,
+      "maintenance_count_alert": 1,
+      "age_years": 3.0,
+      "total_orders": 792,
+      "otd_pct": 79.6,
+      "avg_delivery_hours": 35.4
+    },
+    {
+      "vehicle_code": "FT-023",
+      "vehicle_model": "Chevrolet Express",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 3.0,
+      "total_orders": 650,
+      "otd_pct": 76.4,
+      "avg_delivery_hours": 36.5
+    },
+    {
+      "vehicle_code": "FT-024",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Maintenance",
+      "breakdown": 17,
+      "maintenance_count_alert": 1,
+      "age_years": 6.5,
+      "total_orders": 0,
+      "otd_pct": 0.0,
+      "avg_delivery_hours": 0.0
+    },
+    {
+      "vehicle_code": "FT-025",
+      "vehicle_model": "Ram ProMaster",
+      "vehicle_status": "Maintenance",
+      "breakdown": 23,
+      "maintenance_count_alert": 1,
+      "age_years": 5.8,
+      "total_orders": 696,
+      "otd_pct": 78.5,
+      "avg_delivery_hours": 35.6
+    },
+    {
+      "vehicle_code": "FT-026",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 12,
+      "maintenance_count_alert": 0,
+      "age_years": 2.2,
+      "total_orders": 816,
+      "otd_pct": 78.7,
+      "avg_delivery_hours": 34.8
+    },
+    {
+      "vehicle_code": "FT-027",
+      "vehicle_model": "Ram ProMaster",
+      "vehicle_status": "Maintenance",
+      "breakdown": 14,
+      "maintenance_count_alert": 1,
+      "age_years": 4.2,
+      "total_orders": 1242,
+      "otd_pct": 79.2,
+      "avg_delivery_hours": 36.5
+    },
+    {
+      "vehicle_code": "FT-028",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 4.7,
+      "total_orders": 734,
+      "otd_pct": 80.3,
+      "avg_delivery_hours": 35.7
+    },
+    {
+      "vehicle_code": "FT-029",
+      "vehicle_model": "Chevrolet Express",
+      "vehicle_status": "Maintenance",
+      "breakdown": 7,
+      "maintenance_count_alert": 1,
+      "age_years": 3.7,
+      "total_orders": 296,
+      "otd_pct": 81.0,
+      "avg_delivery_hours": 36.2
+    },
+    {
+      "vehicle_code": "FT-030",
+      "vehicle_model": "Ford F-150",
+      "vehicle_status": "Maintenance",
+      "breakdown": 22,
+      "maintenance_count_alert": 1,
+      "age_years": 6.7,
+      "total_orders": 658,
+      "otd_pct": 76.6,
+      "avg_delivery_hours": 37.2
+    },
+    {
+      "vehicle_code": "FT-031",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 17,
+      "maintenance_count_alert": 0,
+      "age_years": 3.7,
+      "total_orders": 703,
+      "otd_pct": 79.7,
+      "avg_delivery_hours": 36.7
+    },
+    {
+      "vehicle_code": "FT-032",
+      "vehicle_model": "Chevrolet Silverado",
+      "vehicle_status": "Active",
+      "breakdown": 1,
+      "maintenance_count_alert": 0,
+      "age_years": 2.7,
+      "total_orders": 786,
+      "otd_pct": 80.7,
+      "avg_delivery_hours": 34.4
+    },
+    {
+      "vehicle_code": "FT-033",
+      "vehicle_model": "Ford Transit",
+      "vehicle_status": "Active",
+      "breakdown": 16,
+      "maintenance_count_alert": 0,
+      "age_years": 4.2,
+      "total_orders": 613,
+      "otd_pct": 81.0,
+      "avg_delivery_hours": 37.3
+    },
+    {
+      "vehicle_code": "FT-034",
+      "vehicle_model": "International DuraStar",
+      "vehicle_status": "Active",
+      "breakdown": 10,
+      "maintenance_count_alert": 0,
+      "age_years": 5.4,
+      "total_orders": 663,
+      "otd_pct": 77.3,
+      "avg_delivery_hours": 35.5
+    },
+    {
+      "vehicle_code": "FT-035",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Maintenance",
+      "breakdown": 9,
+      "maintenance_count_alert": 1,
+      "age_years": 2.8,
+      "total_orders": 309,
+      "otd_pct": 78.5,
+      "avg_delivery_hours": 38.0
+    },
+    {
+      "vehicle_code": "FT-036",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 19,
+      "maintenance_count_alert": 0,
+      "age_years": 5.4,
+      "total_orders": 1205,
+      "otd_pct": 79.7,
+      "avg_delivery_hours": 35.1
+    },
+    {
+      "vehicle_code": "FT-037",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 9,
+      "maintenance_count_alert": 0,
+      "age_years": 1.5,
+      "total_orders": 296,
+      "otd_pct": 83.3,
+      "avg_delivery_hours": 35.7
+    },
+    {
+      "vehicle_code": "FT-038",
+      "vehicle_model": "Ford F-150",
+      "vehicle_status": "Active",
+      "breakdown": 11,
+      "maintenance_count_alert": 0,
+      "age_years": 2.0,
+      "total_orders": 0,
+      "otd_pct": 0.0,
+      "avg_delivery_hours": 0.0
+    },
+    {
+      "vehicle_code": "FT-039",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 7,
+      "maintenance_count_alert": 0,
+      "age_years": 5.2,
+      "total_orders": 648,
+      "otd_pct": 82.6,
+      "avg_delivery_hours": 35.4
+    },
+    {
+      "vehicle_code": "FT-040",
+      "vehicle_model": "Ford F-150",
+      "vehicle_status": "Maintenance",
+      "breakdown": 13,
+      "maintenance_count_alert": 1,
+      "age_years": 4.9,
+      "total_orders": 672,
+      "otd_pct": 80.0,
+      "avg_delivery_hours": 35.2
+    },
+    {
+      "vehicle_code": "FT-041",
+      "vehicle_model": "Freightliner M2",
+      "vehicle_status": "Active",
+      "breakdown": 19,
+      "maintenance_count_alert": 0,
+      "age_years": 6.2,
+      "total_orders": 281,
+      "otd_pct": 81.7,
+      "avg_delivery_hours": 34.0
+    },
+    {
+      "vehicle_code": "FT-042",
+      "vehicle_model": "Isuzu NPR",
+      "vehicle_status": "Active",
+      "breakdown": 14,
+      "maintenance_count_alert": 0,
+      "age_years": 4.6,
+      "total_orders": 0,
+      "otd_pct": 0.0,
+      "avg_delivery_hours": 0.0
+    },
+    {
+      "vehicle_code": "FT-043",
+      "vehicle_model": "International DuraStar",
+      "vehicle_status": "Maintenance",
+      "breakdown": 19,
+      "maintenance_count_alert": 1,
+      "age_years": 5.8,
+      "total_orders": 291,
+      "otd_pct": 82.0,
+      "avg_delivery_hours": 32.6
+    },
+    {
+      "vehicle_code": "FT-044",
+      "vehicle_model": "International DuraStar",
+      "vehicle_status": "Active",
+      "breakdown": 0,
+      "maintenance_count_alert": 0,
+      "age_years": 1.6,
+      "total_orders": 843,
+      "otd_pct": 79.0,
+      "avg_delivery_hours": 37.2
+    },
+    {
+      "vehicle_code": "FT-045",
+      "vehicle_model": "Mercedes Sprinter",
+      "vehicle_status": "Active",
+      "breakdown": 5,
+      "maintenance_count_alert": 0,
+      "age_years": 1.6,
+      "total_orders": 315,
+      "otd_pct": 81.4,
+      "avg_delivery_hours": 36.3
+    }
+  ],
+  "drivers": [
+    {
+      "driverid": 1,
+      "drivername": "Sarah Lopez",
+      "employment_type": "Contract",
+      "experience_years": 6,
+      "performance_rating": 4,
+      "total_orders": 438,
+      "otd_pct": 80.6,
+      "avg_csat": 4.14
+    },
+    {
+      "driverid": 2,
+      "drivername": "Lisa Davis",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 404,
+      "otd_pct": 77.7,
+      "avg_csat": 4.07
+    },
+    {
+      "driverid": 3,
+      "drivername": "Steven Anderson",
+      "employment_type": "Full-time",
+      "experience_years": 1,
+      "performance_rating": 4,
+      "total_orders": 437,
+      "otd_pct": 77.2,
+      "avg_csat": 4.16
+    },
+    {
+      "driverid": 4,
+      "drivername": "James Garcia",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 5,
+      "total_orders": 822,
+      "otd_pct": 77.3,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 5,
+      "drivername": "Christopher Martin",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 5,
+      "total_orders": 1286,
+      "otd_pct": 80.2,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 6,
+      "drivername": "Mary Moore",
+      "employment_type": "Part-time",
+      "experience_years": 2,
+      "performance_rating": 4,
+      "total_orders": 417,
+      "otd_pct": 81.6,
+      "avg_csat": 4.24
+    },
+    {
+      "driverid": 7,
+      "drivername": "Steven Williams",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 3,
+      "total_orders": 427,
+      "otd_pct": 79.3,
+      "avg_csat": 4.08
+    },
+    {
+      "driverid": 8,
+      "drivername": "Joseph Williams",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 416,
+      "otd_pct": 78.3,
+      "avg_csat": 4.15
+    },
+    {
+      "driverid": 9,
+      "drivername": "Richard Brown",
+      "employment_type": "Part-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 424,
+      "otd_pct": 79.8,
+      "avg_csat": 4.12
+    },
+    {
+      "driverid": 10,
+      "drivername": "Christopher Williams",
+      "employment_type": "Full-time",
+      "experience_years": 6,
+      "performance_rating": 5,
+      "total_orders": 384,
+      "otd_pct": 81.0,
+      "avg_csat": 4.22
+    },
+    {
+      "driverid": 11,
+      "drivername": "Matthew Anderson",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 4,
+      "total_orders": 1202,
+      "otd_pct": 79.2,
+      "avg_csat": 4.16
+    },
+    {
+      "driverid": 12,
+      "drivername": "David Thompson",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 709,
+      "otd_pct": 81.7,
+      "avg_csat": 4.22
+    },
+    {
+      "driverid": 13,
+      "drivername": "John Moore",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 3,
+      "total_orders": 378,
+      "otd_pct": 77.0,
+      "avg_csat": 4.14
+    },
+    {
+      "driverid": 14,
+      "drivername": "Charles Harris",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 417,
+      "otd_pct": 80.8,
+      "avg_csat": 4.19
+    },
+    {
+      "driverid": 15,
+      "drivername": "William Miller",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 5,
+      "total_orders": 673,
+      "otd_pct": 80.2,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 16,
+      "drivername": "Jessica Martinez",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 3,
+      "total_orders": 413,
+      "otd_pct": 79.1,
+      "avg_csat": 4.16
+    },
+    {
+      "driverid": 17,
+      "drivername": "Daniel Martin",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 4,
+      "total_orders": 804,
+      "otd_pct": 79.1,
+      "avg_csat": 4.15
+    },
+    {
+      "driverid": 18,
+      "drivername": "John Wilson",
+      "employment_type": "Part-time",
+      "experience_years": 10,
+      "performance_rating": 5,
+      "total_orders": 424,
+      "otd_pct": 77.9,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 19,
+      "drivername": "Sarah Martinez",
+      "employment_type": "Full-time",
+      "experience_years": 1,
+      "performance_rating": 3,
+      "total_orders": 435,
+      "otd_pct": 79.5,
+      "avg_csat": 4.11
+    },
+    {
+      "driverid": 20,
+      "drivername": "Jennifer Martinez",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 795,
+      "otd_pct": 80.2,
+      "avg_csat": 4.16
+    },
+    {
+      "driverid": 21,
+      "drivername": "Robert Davis",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 5,
+      "total_orders": 443,
+      "otd_pct": 75.7,
+      "avg_csat": 4.11
+    },
+    {
+      "driverid": 22,
+      "drivername": "Charles Garcia",
+      "employment_type": "Full-time",
+      "experience_years": 6,
+      "performance_rating": 4,
+      "total_orders": 351,
+      "otd_pct": 81.4,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 23,
+      "drivername": "Elizabeth Davis",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 4,
+      "total_orders": 431,
+      "otd_pct": 80.7,
+      "avg_csat": 4.11
+    },
+    {
+      "driverid": 24,
+      "drivername": "Matthew Williams",
+      "employment_type": "Full-time",
+      "experience_years": 1,
+      "performance_rating": 2,
+      "total_orders": 435,
+      "otd_pct": 80.9,
+      "avg_csat": 4.23
+    },
+    {
+      "driverid": 25,
+      "drivername": "Daniel Davis",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 3,
+      "total_orders": 377,
+      "otd_pct": 77.3,
+      "avg_csat": 4.12
+    },
+    {
+      "driverid": 26,
+      "drivername": "Mark Jones",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 444,
+      "otd_pct": 79.4,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 27,
+      "drivername": "Mark Brown",
+      "employment_type": "Part-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 417,
+      "otd_pct": 74.7,
+      "avg_csat": 4.15
+    },
+    {
+      "driverid": 28,
+      "drivername": "Barbara Clark",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 3,
+      "total_orders": 412,
+      "otd_pct": 78.7,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 29,
+      "drivername": "James Rodriguez",
+      "employment_type": "Full-time",
+      "experience_years": 6,
+      "performance_rating": 3,
+      "total_orders": 428,
+      "otd_pct": 79.6,
+      "avg_csat": 4.14
+    },
+    {
+      "driverid": 30,
+      "drivername": "Jessica Lee",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 4,
+      "total_orders": 376,
+      "otd_pct": 79.3,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 31,
+      "drivername": "Matthew Wilson",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 1,
+      "total_orders": 419,
+      "otd_pct": 78.7,
+      "avg_csat": 4.14
+    },
+    {
+      "driverid": 32,
+      "drivername": "Mary White",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 404,
+      "otd_pct": 80.1,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 33,
+      "drivername": "Lisa Miller",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 436,
+      "otd_pct": 80.5,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 34,
+      "drivername": "Christopher Miller",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 389,
+      "otd_pct": 81.2,
+      "avg_csat": 4.16
+    },
+    {
+      "driverid": 35,
+      "drivername": "Kevin Miller",
+      "employment_type": "Full-time",
+      "experience_years": 5,
+      "performance_rating": 4,
+      "total_orders": 402,
+      "otd_pct": 79.9,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 36,
+      "drivername": "Karen Smith",
+      "employment_type": "Full-time",
+      "experience_years": 1,
+      "performance_rating": 1,
+      "total_orders": 412,
+      "otd_pct": 81.5,
+      "avg_csat": 4.23
+    },
+    {
+      "driverid": 37,
+      "drivername": "Barbara Garcia",
+      "employment_type": "Full-time",
+      "experience_years": 6,
+      "performance_rating": 3,
+      "total_orders": 424,
+      "otd_pct": 80.1,
+      "avg_csat": 4.24
+    },
+    {
+      "driverid": 38,
+      "drivername": "Daniel Lee",
+      "employment_type": "Full-time",
+      "experience_years": 10,
+      "performance_rating": 5,
+      "total_orders": 669,
+      "otd_pct": 80.7,
+      "avg_csat": 4.17
+    },
+    {
+      "driverid": 39,
+      "drivername": "Patricia Miller",
+      "employment_type": "Part-time",
+      "experience_years": 2,
+      "performance_rating": 2,
+      "total_orders": 834,
+      "otd_pct": 79.3,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 40,
+      "drivername": "Joseph Thompson",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 4,
+      "total_orders": 464,
+      "otd_pct": 82.9,
+      "avg_csat": 4.24
+    },
+    {
+      "driverid": 41,
+      "drivername": "Christopher Rodriguez",
+      "employment_type": "Contract",
+      "experience_years": 2,
+      "performance_rating": 4,
+      "total_orders": 667,
+      "otd_pct": 82.1,
+      "avg_csat": 4.19
+    },
+    {
+      "driverid": 42,
+      "drivername": "Susan Garcia",
+      "employment_type": "Full-time",
+      "experience_years": 10,
+      "performance_rating": 4,
+      "total_orders": 386,
+      "otd_pct": 79.1,
+      "avg_csat": 4.15
+    },
+    {
+      "driverid": 43,
+      "drivername": "Thomas Thomas",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 4,
+      "total_orders": 1233,
+      "otd_pct": 79.0,
+      "avg_csat": 4.14
+    },
+    {
+      "driverid": 44,
+      "drivername": "Susan Martinez",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 4,
+      "total_orders": 442,
+      "otd_pct": 81.8,
+      "avg_csat": 4.23
+    },
+    {
+      "driverid": 45,
+      "drivername": "Mary Rodriguez",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 4,
+      "total_orders": 389,
+      "otd_pct": 80.4,
+      "avg_csat": 4.2
+    },
+    {
+      "driverid": 46,
+      "drivername": "Jennifer Thompson",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 399,
+      "otd_pct": 81.0,
+      "avg_csat": 4.21
+    },
+    {
+      "driverid": 47,
+      "drivername": "Charles Harris",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 5,
+      "total_orders": 446,
+      "otd_pct": 79.3,
+      "avg_csat": 4.11
+    },
+    {
+      "driverid": 48,
+      "drivername": "Mark Harris",
+      "employment_type": "Part-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 401,
+      "otd_pct": 78.0,
+      "avg_csat": 4.11
+    },
+    {
+      "driverid": 49,
+      "drivername": "Daniel Martin",
+      "employment_type": "Full-time",
+      "experience_years": 4,
+      "performance_rating": 3,
+      "total_orders": 448,
+      "otd_pct": 79.6,
+      "avg_csat": 4.2
+    },
+    {
+      "driverid": 50,
+      "drivername": "Joseph Rodriguez",
+      "employment_type": "Full-time",
+      "experience_years": 6,
+      "performance_rating": 3,
+      "total_orders": 430,
+      "otd_pct": 78.9,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 51,
+      "drivername": "Lisa Lee",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 423,
+      "otd_pct": 78.8,
+      "avg_csat": 4.18
+    },
+    {
+      "driverid": 52,
+      "drivername": "Sarah Brown",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 389,
+      "otd_pct": 76.6,
+      "avg_csat": 4.15
+    },
+    {
+      "driverid": 53,
+      "drivername": "Michael Johnson",
+      "employment_type": "Full-time",
+      "experience_years": 2,
+      "performance_rating": 4,
+      "total_orders": 413,
+      "otd_pct": 82.0,
+      "avg_csat": 4.21
+    },
+    {
+      "driverid": 54,
+      "drivername": "William Brown",
+      "employment_type": "Full-time",
+      "experience_years": 7,
+      "performance_rating": 4,
+      "total_orders": 413,
+      "otd_pct": 82.3,
+      "avg_csat": 4.2
+    },
+    {
+      "driverid": 55,
+      "drivername": "Michael Williams",
+      "employment_type": "Full-time",
+      "experience_years": 3,
+      "performance_rating": 3,
+      "total_orders": 428,
+      "otd_pct": 77.9,
+      "avg_csat": 4.14
+    }
+  ],
+  "monthly_trend": [
+    {
+      "month": "Jan 2023",
+      "year_month": "2023-01",
+      "total_orders": 1124,
+      "otd_pct": 79.0,
+      "delayed_orders": 234
+    },
+    {
+      "month": "Feb 2023",
+      "year_month": "2023-02",
+      "total_orders": 1036,
+      "otd_pct": 80.6,
+      "delayed_orders": 200
+    },
+    {
+      "month": "Mar 2023",
+      "year_month": "2023-03",
+      "total_orders": 1221,
+      "otd_pct": 78.4,
+      "delayed_orders": 261
+    },
+    {
+      "month": "Apr 2023",
+      "year_month": "2023-04",
+      "total_orders": 1191,
+      "otd_pct": 79.5,
+      "delayed_orders": 242
+    },
+    {
+      "month": "May 2023",
+      "year_month": "2023-05",
+      "total_orders": 1233,
+      "otd_pct": 79.7,
+      "delayed_orders": 248
+    },
+    {
+      "month": "Jun 2023",
+      "year_month": "2023-06",
+      "total_orders": 1177,
+      "otd_pct": 82.0,
+      "delayed_orders": 209
+    },
+    {
+      "month": "Jul 2023",
+      "year_month": "2023-07",
+      "total_orders": 1151,
+      "otd_pct": 79.8,
+      "delayed_orders": 230
+    },
+    {
+      "month": "Aug 2023",
+      "year_month": "2023-08",
+      "total_orders": 1178,
+      "otd_pct": 80.1,
+      "delayed_orders": 231
+    },
+    {
+      "month": "Sep 2023",
+      "year_month": "2023-09",
+      "total_orders": 1067,
+      "otd_pct": 80.9,
+      "delayed_orders": 202
+    },
+    {
+      "month": "Oct 2023",
+      "year_month": "2023-10",
+      "total_orders": 1233,
+      "otd_pct": 80.8,
+      "delayed_orders": 234
+    },
+    {
+      "month": "Nov 2023",
+      "year_month": "2023-11",
+      "total_orders": 1195,
+      "otd_pct": 79.0,
+      "delayed_orders": 248
+    },
+    {
+      "month": "Dec 2023",
+      "year_month": "2023-12",
+      "total_orders": 1170,
+      "otd_pct": 79.1,
+      "delayed_orders": 243
+    },
+    {
+      "month": "Jan 2024",
+      "year_month": "2024-01",
+      "total_orders": 1174,
+      "otd_pct": 78.6,
+      "delayed_orders": 250
+    },
+    {
+      "month": "Feb 2024",
+      "year_month": "2024-02",
+      "total_orders": 1130,
+      "otd_pct": 81.6,
+      "delayed_orders": 207
+    },
+    {
+      "month": "Mar 2024",
+      "year_month": "2024-03",
+      "total_orders": 1169,
+      "otd_pct": 80.8,
+      "delayed_orders": 222
+    },
+    {
+      "month": "Apr 2024",
+      "year_month": "2024-04",
+      "total_orders": 1156,
+      "otd_pct": 80.5,
+      "delayed_orders": 224
+    },
+    {
+      "month": "May 2024",
+      "year_month": "2024-05",
+      "total_orders": 1225,
+      "otd_pct": 77.6,
+      "delayed_orders": 272
+    },
+    {
+      "month": "Jun 2024",
+      "year_month": "2024-06",
+      "total_orders": 1213,
+      "otd_pct": 77.7,
+      "delayed_orders": 267
+    },
+    {
+      "month": "Jul 2024",
+      "year_month": "2024-07",
+      "total_orders": 1170,
+      "otd_pct": 78.5,
+      "delayed_orders": 250
+    },
+    {
+      "month": "Aug 2024",
+      "year_month": "2024-08",
+      "total_orders": 1107,
+      "otd_pct": 79.8,
+      "delayed_orders": 221
+    },
+    {
+      "month": "Sep 2024",
+      "year_month": "2024-09",
+      "total_orders": 1127,
+      "otd_pct": 79.3,
+      "delayed_orders": 231
+    },
+    {
+      "month": "Oct 2024",
+      "year_month": "2024-10",
+      "total_orders": 1207,
+      "otd_pct": 80.0,
+      "delayed_orders": 239
+    },
+    {
+      "month": "Nov 2024",
+      "year_month": "2024-11",
+      "total_orders": 1101,
+      "otd_pct": 77.3,
+      "delayed_orders": 248
+    },
+    {
+      "month": "Dec 2024",
+      "year_month": "2024-12",
+      "total_orders": 1224,
+      "otd_pct": 79.9,
+      "delayed_orders": 243
+    }
+  ],
+  "delay_causes": [
+    {
+      "delay_reason": "Vehicle Breakdown",
+      "delayed_orders": 594,
+      "avg_delivery_hours": 52.7
+    },
+    {
+      "delay_reason": "Road Construction",
+      "delayed_orders": 588,
+      "avg_delivery_hours": 52.8
+    },
+    {
+      "delay_reason": "Package Sorting Error",
+      "delayed_orders": 585,
+      "avg_delivery_hours": 52.1
+    },
+    {
+      "delay_reason": "Driver Unavailable",
+      "delayed_orders": 570,
+      "avg_delivery_hours": 55.5
+    },
+    {
+      "delay_reason": "Hub Processing Delay",
+      "delayed_orders": 565,
+      "avg_delivery_hours": 53.9
+    },
+    {
+      "delay_reason": "Severe Weather",
+      "delayed_orders": 563,
+      "avg_delivery_hours": 57.2
+    },
+    {
+      "delay_reason": "Multiple Delivery Stops",
+      "delayed_orders": 562,
+      "avg_delivery_hours": 53.5
+    },
+    {
+      "delay_reason": "Customer Not Home",
+      "delayed_orders": 557,
+      "avg_delivery_hours": 54.3
+    },
+    {
+      "delay_reason": "Traffic Congestion",
+      "delayed_orders": 547,
+      "avg_delivery_hours": 55.7
+    },
+    {
+      "delay_reason": "Incorrect Address",
+      "delayed_orders": 525,
+      "avg_delivery_hours": 56.9
+    }
+  ],
+  "speed_tiers": [
+    {
+      "tier": "1. Express (<=12h)",
+      "total_orders": 4791,
+      "avg_csat": 4.32,
+      "otd_pct": 88.4
+    },
+    {
+      "tier": "2. Next-Day (12-24h)",
+      "total_orders": 5387,
+      "avg_csat": 4.29,
+      "otd_pct": 85.6
+    },
+    {
+      "tier": "3. Standard (24-48h)",
+      "total_orders": 9678,
+      "avg_csat": 4.29,
+      "otd_pct": 86.3
+    },
+    {
+      "tier": "4. Delayed (>48h)",
+      "total_orders": 7871,
+      "avg_csat": 3.94,
+      "otd_pct": 61.9
+    }
+  ]
+}
