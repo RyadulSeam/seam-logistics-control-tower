@@ -1,0 +1,35 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas
+
+      - name: Run Data Cleaning Audit
+        run: |
+          python scripts/clean_data.py
+
+      - name: Run Web Telemetry Data Build
+        run: |
+          python scripts/build_web_data.py
+
+      - name: Validate JSON Schema & Health
+        run: |
+          python -c "import json; d=json.load(open('docs/data/telemetry_summary.json')); assert d['summary']['total_orders'] == 27979, 'Order count mismatch'; print('CI Verification Successful: 27,979 Orders Validated!')"
