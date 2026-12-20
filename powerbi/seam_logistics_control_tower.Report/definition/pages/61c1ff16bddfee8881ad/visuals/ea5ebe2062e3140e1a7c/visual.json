@@ -67,7 +67,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'WebUrl'"
+                  "Value": "'PageNavigation'"
                 }
               }
             },
@@ -75,6 +75,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'https://ryadulseam.github.io/seam-logistics-control-tower/#3d'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6703d2f95a2809066c34'"
                 }
               }
             }

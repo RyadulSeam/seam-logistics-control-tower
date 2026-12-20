@@ -1724,6 +1724,16 @@ table _Measures
 		displayFolder: Dynamic Context Measure
 		lineageTag: dfb84c59-3bb5-44d5-b71a-9242f80fd8d6
 
+	measure 'HTML Embed - 3D Twin' =
+			
+			"<style>
+			html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;}
+			#htmlViewer,#htmlContent{width:100vw;height:100vh;margin:0;padding:0;overflow:hidden;background:transparent;}
+			iframe{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;border:none;border-radius:18px;display:block;background:#001233;}
+			</style>
+			<iframe src='https://ryadulseam.github.io/seam-logistics-control-tower/#3d' allow='fullscreen' allowfullscreen></iframe>"
+		lineageTag: 75180a9e-a71e-4f8c-9347-0e69bbc1872f
+
 	partition _Measures = m
 		mode: import
 		source =

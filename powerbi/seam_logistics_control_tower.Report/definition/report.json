@@ -100,6 +100,11 @@
           "type": "Image"
         },
         {
+          "name": "bg_06_3dtwin951490098480273.svg",
+          "path": "bg_06_3dtwin951490098480273.svg",
+          "type": "Image"
+        },
+        {
           "name": "Seam_Analytics_3D_Ash_v209427376659248465.json",
           "path": "Seam_Analytics_3D_Ash_v209427376659248465.json",
           "type": "CustomTheme"
