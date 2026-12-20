@@ -19,6 +19,8 @@
 
 [**🌐 Launch 3D Operations World**](https://ryadulseam.github.io/seam-logistics-control-tower/#3d) &nbsp;•&nbsp;
 [**✦ Open Seam AI Copilot**](https://ryadulseam.github.io/seam-logistics-control-tower/#ai) &nbsp;•&nbsp;
+[**🧭 3D Twin Brief**](docs/06_3d_twin_operations_world.md) &nbsp;•&nbsp;
+[**🤖 AI Copilot Brief**](docs/07_seam_ai_copilot.md) &nbsp;•&nbsp;
 [**📘 CEO Growth Playbook**](docs/how-to-use-this-power-bi-dashboards-to-grow-your-logistics-company.md) &nbsp;•&nbsp;
 [**💼 LinkedIn**](https://www.linkedin.com/in/ryadulseam-data) &nbsp;•&nbsp;
 [**🐙 GitHub**](https://github.com/RyadulSeam)
@@ -42,12 +44,12 @@
 | ➜ | [Executive Briefing](#-executive-briefing-30-second-ceo-summary) | 30-second C-suite summary &amp; verified ROI levers |
 | 1 | [4-Page Power BI Control Tower](#-1-executive-power-bi-control-tower-pbip) | Visual walkthrough of Executive, Hubs, Fleet &amp; Drivers pages |
 | 2 | [Custom Tooltips &amp; Drill-Through](#-2-custom-html-tooltips--unified-drill-through) | 8 bespoke hover cards &amp; granular `Order_Deep_Dive` ledger |
-| 3 | [3D Operations World &amp; AI Copilot](#-3-live-3d-texas-operations-world--seam-ai-copilot) | Day/Night Three.js city simulation &amp; Chart.js AI Analyst |
+| 3 | [3D Operations World &amp; AI Copilot](#-3-live-3d-texas-operations-world--seam-ai-copilot) | Day/Night Three.js city simulation, Chart.js AI Analyst &amp; full CEO briefs |
 | 4 | [Data Integrity &amp; Star Schema](#-4-data-engineering-audit--star-schema) | UTF-16 cleaning, 100% referential integrity &amp; TMDL model |
 | 5 | [System Architecture &amp; Tech Stack](#-5-system-architecture--technology-stack) | End-to-end flow, UI/UX design system &amp; repo tree |
 | 6 | [Run Locally &amp; Documentation](#-6-local-setup--executive-reports) | Quick local launch &amp; dedicated executive markdown briefs |
 | 7 | [About the Consultant](#-7-about-the-consultant) | Consulting capabilities &amp; background |
-| 8 | [Contact &amp; Engagement](#-8-contact--consulting-engagement) | Work with me |
+| 8 | [Contact &amp; Engagement](#-8-contact--consulting-engagement) | Executive demo flow, pilot path &amp; ways to work together |
 
 ---
 
@@ -103,12 +105,31 @@ Full technical breakdown: **[05 // Custom Tooltips &amp; Drill-Through Architect
 
 ## 🌐 3. Live 3D Texas Operations World &amp; Seam AI Copilot
 
-Hosted directly via **GitHub Pages** (`docs/`) so leadership can launch both tools directly from the Power BI Control Tower buttons at **$0 cost**:
+Hosted directly via **GitHub Pages** (`docs/`) and embedded in the `3D_Twin` Power BI page through a single-shell HTML Content visual, so leadership can launch both tools from the Control Tower at **$0 cost**:
 
-| Module | Capabilities &amp; Experience | Live Access |
-| :--- | :--- | :--- |
-| 🌍 **3D Operations World** (`#3d`) | Built with **Three.js (`v0.160.0`)** featuring **Day &amp; Night Modes** (blue sky + soft drifting volumetric-style clouds vs. starry night + moon + glowing city windows &amp; truck headlights), extruded **Texas terrain &amp; Gulf Coast water**, **6 realistic city skylines &amp; distribution warehouses**, **110+ trees**, **36 animated walking drivers/staff**, **22 right-lane moving trucks**, and **live mouse-hover insights &amp; click Radial Inspector**. | **[Launch 3D World →](https://ryadulseam.github.io/seam-logistics-control-tower/#3d)** |
-| ✦ **Seam AI Copilot** (`#ai`) | Built with **Chart.js** + grounded `telemetry_summary.json` intelligence. Answers natural-language CEO queries on any hub, specific vehicle (`FT-010`), or driver (`Karen Smith`), respects `"no chart"` text-only requests, and renders interactive Bar/Line visuals with follow-up chips. | **[Open AI Copilot →](https://ryadulseam.github.io/seam-logistics-control-tower/#ai)** |
+### 🧭 3D Texas Operations World ([Read Full Brief →](docs/06_3d_twin_operations_world.md))
+![3D Texas Operations World](powerbi/images/3D_Twin_dashboard.png)
+* **What the CEO Sees:** A live **Three.js (`v0.160.0`)** digital twin of Texas — **Day &amp; Night modes** (blue sky, sun &amp; drifting clouds vs. starfield, moon, glowing windows &amp; truck headlights), extruded **Texas terrain &amp; Gulf Coast water**, **6 city skylines &amp; distribution warehouses**, **100+ trees**, **36 animated staff**, **22 moving trucks** on 6 real freight corridors, live hover telemetry cards, click-through **Radial Inspector**, and camera presets (`Texas Overview`, `Dallas City`, `Houston Port`, `El Paso West`).
+* **Executive Proof Points:** Hub beacons are color-coded live (`El Paso 81.2%` green vs. `Austin 78.7%` and `Fort Worth 78.9%` red), and the **Top 5 Critical Maintenance Watchlist** surfaces **`FT-010` (`28` breakdowns, still Active)** immediately.
+* **Live Access:** **[Launch 3D World →](https://ryadulseam.github.io/seam-logistics-control-tower/#3d)**
+
+### ✦ Seam AI Copilot ([Read Full Brief →](docs/07_seam_ai_copilot.md))
+![Seam AI Copilot](powerbi/images/AI_Copilot_dashboard.png)
+* **What the CEO Sees:** A zero-cost, data-grounded executive analyst built with **Chart.js** + `telemetry_summary.json` — **6 one-click quick prompts**, natural-language lookups for any hub, vehicle (`FT-010`), or driver (`Karen Smith`), interactive bar/line charts, follow-up chips, and a **`"no chart"`** text-only briefing mode.
+* **Executive Proof Points:** Answers instantly with audited numbers (e.g., **Austin Hub `78.7%` OTD vs. El Paso `81.2%`**, **48h CSAT cliff `4.29 → 3.94 ★`**, **FT-010 `28` breakdowns**), works inside Power BI's sandboxed iframe, and requires **no LLM API, no keys, and no per-query cost**.
+* **Live Access:** **[Open Seam AI Copilot →](https://ryadulseam.github.io/seam-logistics-control-tower/#ai)**
+
+### 🎯 10-Minute CEO Demo Flow (Pitch-Ready)
+
+| Minute | Screen | Live Action | Message That Wins the Room |
+| :---: | :--- | :--- | :--- |
+| **0–2** | Power BI `3D_Twin` | Point to the KPI strip: `79.6% OTD` · `27,979` orders · `33/45` fleet · `55` drivers | *"Your entire Texas operation on one live screen, grounded on 27,979 audited orders."* |
+| **2–4** | 3D World watchlist | Click `FT-010` (`28` BD, Active) in the Critical Maintenance Watchlist | *"Your riskiest truck is still on the road — this is where SLA credits and towing costs are born."* |
+| **4–6** | 3D World map | Click `Austin` / `Fort Worth`, use camera presets, toggle **Night** | *"Only two hubs are red while warehouse utilization is 2.8% — this is execution, not CapEx."* |
+| **6–8** | Inner rail → **AI COPILOT** | Click quick prompt #1, type `Tell me about FT-010`, then `No chart: compare drivers` | *"Instant board-level answers and charts, grounded only on audited data — zero API cost."* |
+| **8–10** | Power BI pages / `Order_Deep_Dive` | Drill from macro KPI to a single order ledger | *"One source of truth from CEO summary to shipment ID — and it runs at $0 hosting."* |
+
+* **Prefer the full boardroom scripts?** Use the dedicated **[3D Twin Brief](docs/06_3d_twin_operations_world.md)** and **[AI Copilot Brief](docs/07_seam_ai_copilot.md)** — each includes screen anatomy, verified telemetry tables, ROI talking points, and CEO next steps.
 
 ---
 
@@ -149,15 +170,17 @@ flowchart LR
     │   ├── 03_fleet_health_risk.md         # CEO Brief: Page 3 Fleet Maintenance & Risk
     │   ├── 04_workforce_ai_command.md      # CEO Brief: Page 4 Drivers & AI Command
     │   ├── 05_custom_tooltips_and_drillthrough.md
+    │   ├── 06_3d_twin_operations_world.md   # CEO Brief: 3D Texas Operations World
+    │   ├── 07_seam_ai_copilot.md            # CEO Brief: Seam AI Copilot
     │   ├── how-to-use-this-power-bi-dashboards-to-grow-your-logistics-company.md
     │   └── data_audit_report.md            # Data cleaning & integrity verification report
     ├── powerbi/
     │   ├── seam_logistics_control_tower.pbip
     │   ├── seam_logistics_control_tower.Report/         # JSON pages, visuals & static SVG assets
     │   ├── seam_logistics_control_tower.SemanticModel/  # TMDL tables, relationships & _Measures
-    │   ├── backgrounds/                    # 5 v3 1920x1080 3D Ash SVG canvases + tt_card.svg
+    │   ├── backgrounds/                    # 6 1920x1080 SVG canvases (5 report pages + 3D Twin ambient frame) + tt_card.svg
     │   ├── themes/seam_corporate_theme.json
-    │   └── images/                         # 13 high-res dashboard, drill-through & tooltip PNGs
+    │   └── images/                         # 15 high-res dashboard, 3D Twin, AI Copilot, drill-through & tooltip PNGs
     ├── scripts/
     │   ├── audit_data.py
     │   ├── clean_data.py
@@ -195,6 +218,7 @@ flowchart LR
 * 📘 **[How to Use This Power BI Control Tower to Grow Your Logistics Company](docs/how-to-use-this-power-bi-dashboards-to-grow-your-logistics-company.md)**
 * 📊 **[01 // Executive Command Center](docs/01_executive_command_center.md)** • **[02 // Hubs](docs/02_hub_bottleneck_capacity.md)** • **[03 // Fleet](docs/03_fleet_health_risk.md)** • **[04 // Drivers](docs/04_workforce_ai_command.md)**
 * 🎯 **[05 // Custom HTML Tooltips &amp; Drill-Through](docs/05_custom_tooltips_and_drillthrough.md)** • **[Data Audit Report](docs/data_audit_report.md)**
+* 🧭 **[06 // 3D Texas Operations World](docs/06_3d_twin_operations_world.md)** • **[07 // Seam AI Copilot](docs/07_seam_ai_copilot.md)**
 
 ---
 
@@ -224,22 +248,32 @@ flowchart LR
 
 ## 📬 8. Contact &amp; Consulting Engagement
 
-> **Are delivery delays, fragmented spreadsheets, or opaque operational data impacting your supply chain performance?**
+> **Are delivery delays, fragmented spreadsheets, or opaque operational data limiting your supply chain margin?**
 
-I partner with logistics carriers, 3PL providers, retail distributors, and e-commerce brands to build automated reporting infrastructure and operational intelligence:
+I partner with logistics carriers, 3PL providers, retail distributors, and e-commerce brands to turn operational data into **boardroom-ready control towers** and measurable SLA improvement:
 
-* 📊 **Executive Web, 3D &amp; Power BI Suites** tailored to your OMS, WMS, and fleet telemetry.
+* 📊 **Executive Web, 3D &amp; Power BI Suites** tailored to your OMS, WMS, fleet telematics, and hub network.
 * 🚨 **Pre-Dispatch Delivery Risk &amp; Watchlist Systems** that flag SLA breaches and asset failures before truck roll.
 * 💬 **Data-Grounded AI Copilots** enabling instant C-suite operational Q&amp;A without analyst bottlenecks.
+* 🧹 **Data Quality &amp; Metric Governance** so every dashboard, 3D view, and AI answer shares one audited source of truth.
 
-**Let's discuss how data-driven intelligence can optimize your distribution operations:**
+### 🤝 Recommended Engagement Path (Demo → Pilot → Rollout)
+
+| Stage | What Happens | What You Walk Away With |
+| :---: | :--- | :--- |
+| **01 — 15-Minute CEO Walkthrough** | Live tour of this Control Tower using the **[10-Minute Demo Flow](#-3-live-3d-texas-operations-world--seam-ai-copilot)** and your operational priorities. | Clear view of the highest-leverage SLA, fleet, and margin opportunities in your network. |
+| **02 — Focused Pilot (One Region / Lane)** | Connect a sample of your order, hub, fleet, and driver data to a tailored version of this suite. | Executive diagnostic brief + working Power BI / 3D / AI prototype with verified KPIs. |
+| **03 — Enterprise Control Tower Rollout** | Production-grade data pipeline, governed Power BI model, 3D Digital Twin, AI Copilot, and team enablement. | A repeatable weekly operating rhythm that protects SLA compliance and margin. |
+
+**Ready for the next step?**
 
 | Channel | Link |
 | :--- | :--- |
-| 💼 **LinkedIn** | [linkedin.com/in/ryadulseam-data](https://www.linkedin.com/in/ryadulseam-data) |
+| 💼 **LinkedIn — Book a 15-Min Walkthrough** | [linkedin.com/in/ryadulseam-data](https://www.linkedin.com/in/ryadulseam-data) |
 | 🐙 **GitHub** | [github.com/RyadulSeam](https://github.com/RyadulSeam) |
 | 📦 **Project Repository** | [github.com/RyadulSeam/seam-logistics-control-tower](https://github.com/RyadulSeam/seam-logistics-control-tower) |
 | 🚀 **Live 3D &amp; AI Platform** | [ryadulseam.github.io/seam-logistics-control-tower](https://ryadulseam.github.io/seam-logistics-control-tower/) |
+| 📑 **CEO Briefs** | [3D Texas Operations World](docs/06_3d_twin_operations_world.md) • [Seam AI Copilot](docs/07_seam_ai_copilot.md) |
 
 ---
 
