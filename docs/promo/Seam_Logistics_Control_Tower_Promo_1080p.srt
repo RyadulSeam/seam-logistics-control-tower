@@ -1,0 +1,91 @@
+1
+00:00:00,550 --> 00:00:03,200
+Every late delivery costs more than a refund.
+
+2
+00:00:03,860 --> 00:00:05,720
+It costs you the next contract.
+
+3
+00:00:06,650 --> 00:00:09,350
+Meet the Seam Logistics Control Tower
+
+4
+00:00:09,460 --> 00:00:12,250
+your entire operation, on one screen.
+
+5
+00:00:12,980 --> 00:00:16,320
+Twenty-seven thousand, nine hundred seventy-nine orders.
+
+6
+00:00:16,720 --> 00:00:18,280
+Six Texas hubs.
+
+7
+00:00:18,720 --> 00:00:20,280
+Forty-five vehicles.
+
+8
+00:00:20,680 --> 00:00:22,180
+Fifty-five drivers.
+
+9
+00:00:22,600 --> 00:00:24,910
+Every number, audited and live.
+
+10
+00:00:25,550 --> 00:00:27,410
+Drill from executive KPIs to a single order
+
+11
+00:00:27,580 --> 00:00:29,550
+in one click.
+
+12
+00:00:30,380 --> 00:00:33,840
+Watch your network run in a living 3D Digital Twin.
+
+13
+00:00:34,480 --> 00:00:36,610
+Then ask your operation anything,
+
+14
+00:00:36,780 --> 00:00:38,060
+in plain English.
+
+15
+00:00:38,830 --> 00:00:41,080
+Spot risk before it ships.
+
+16
+00:00:41,360 --> 00:00:42,880
+Protect every SLA.
+
+17
+00:00:43,390 --> 00:00:44,900
+Protect every customer.
+
+18
+00:00:45,440 --> 00:00:48,240
+Turn your data into your unfair advantage.
+
+19
+00:00:48,980 --> 00:00:50,360
+Seam Analytics.
+
+20
+00:00:50,800 --> 00:00:52,080
+See everything.
+
+21
+00:00:52,450 --> 00:00:53,780
+Decide faster.
+
+22
+00:00:54,150 --> 00:00:55,190
+Win the delivery.
+
+23
+00:00:55,530 --> 00:00:57,010
+Let's build yours.

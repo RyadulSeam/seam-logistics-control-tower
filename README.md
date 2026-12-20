@@ -23,7 +23,18 @@
 [**🤖 AI Copilot Brief**](docs/07_seam_ai_copilot.md) &nbsp;•&nbsp;
 [**📘 CEO Growth Playbook**](docs/how-to-use-this-power-bi-dashboards-to-grow-your-logistics-company.md) &nbsp;•&nbsp;
 [**💼 LinkedIn**](https://www.linkedin.com/in/ryadulseam-data) &nbsp;•&nbsp;
-[**🐙 GitHub**](https://github.com/RyadulSeam)
+[**🐙 GitHub**](https://github.com/RyadulSeam) &nbsp;•&nbsp;
+[**🎬 Pitch Video (57s)**](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)
+
+<br/>
+
+[![Watch the 57-second Seam Logistics Control Tower executive pitch](docs/promo/Seam_Logistics_Control_Tower_Thumbnail_1920x1080.png)](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)
+
+### ▶️ [Watch the 57-Second Executive Pitch](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)
+
+**00:00** The real cost of a late delivery &nbsp;·&nbsp; **00:06** Your entire operation, one screen &nbsp;·&nbsp; **00:25** One-click drill-through &nbsp;·&nbsp; **00:30** Living 3D Digital Twin &nbsp;·&nbsp; **00:34** Seam AI Copilot &nbsp;·&nbsp; **00:38** Protect every SLA &amp; customer &nbsp;·&nbsp; **00:49** Win the delivery
+
+<sub>📥 **[Direct MP4](docs/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)** — 1920×1080 · 30 fps · 57.5 s · original score, executive narration &amp; burned-in gradient captions &nbsp;•&nbsp; 💬 **[Captions (SRT)](docs/promo/Seam_Logistics_Control_Tower_Promo_1080p.srt)** &nbsp;•&nbsp; 🖼️ **[Thumbnail PNG](docs/promo/Seam_Logistics_Control_Tower_Thumbnail_1920x1080.png)** — 1920×1080</sub>
 
 <br/>
 
@@ -107,6 +118,8 @@ Full technical breakdown: **[05 // Custom Tooltips &amp; Drill-Through Architect
 
 Hosted directly via **GitHub Pages** (`docs/`) and embedded in the `3D_Twin` Power BI page through a single-shell HTML Content visual, so leadership can launch both tools from the Control Tower at **$0 cost**:
 
+> 🎬 **Watch the 57-second pitch:** **[Seam Logistics Control Tower — Executive Pitch](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)**. It tours the full suite in under a minute — jump to **00:25** for one-click drill-through, **00:30** for the live 3D Texas world, **00:34** for Seam AI Copilot, and **00:38** for the SLA-protection playbook.
+
 ### 🧭 3D Texas Operations World ([Read Full Brief →](docs/06_3d_twin_operations_world.md))
 ![3D Texas Operations World](powerbi/images/3D_Twin_dashboard.png)
 * **What the CEO Sees:** A live **Three.js (`v0.160.0`)** digital twin of Texas — **Day &amp; Night modes** (blue sky, sun &amp; drifting clouds vs. starfield, moon, glowing windows &amp; truck headlights), extruded **Texas terrain &amp; Gulf Coast water**, **6 city skylines &amp; distribution warehouses**, **100+ trees**, **36 animated staff**, **22 moving trucks** on 6 real freight corridors, live hover telemetry cards, click-through **Radial Inspector**, and camera presets (`Texas Overview`, `Dallas City`, `Houston Port`, `El Paso West`).
@@ -129,6 +142,7 @@ Hosted directly via **GitHub Pages** (`docs/`) and embedded in the `3D_Twin` Pow
 | **6–8** | Inner rail → **AI COPILOT** | Click quick prompt #1, type `Tell me about FT-010`, then `No chart: compare drivers` | *"Instant board-level answers and charts, grounded only on audited data — zero API cost."* |
 | **8–10** | Power BI pages / `Order_Deep_Dive` | Drill from macro KPI to a single order ledger | *"One source of truth from CEO summary to shipment ID — and it runs at $0 hosting."* |
 
+* ⏱️ **Only have 60 seconds?** Send the **[57-second executive pitch](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)** ahead of the meeting, then run the live 10-minute flow above.
 * **Prefer the full boardroom scripts?** Use the dedicated **[3D Twin Brief](docs/06_3d_twin_operations_world.md)** and **[AI Copilot Brief](docs/07_seam_ai_copilot.md)** — each includes screen anatomy, verified telemetry tables, ROI talking points, and CEO next steps.
 
 ---
@@ -161,6 +175,7 @@ flowchart LR
     │   └── cleaned/                        # Standardized UTF-8 tables (orders, hubs, vehicles, drivers)
     ├── docs/
     │   ├── index.html                      # Seam Analytics Web App (Day/Night 3D Twin + AI Copilot)
+    │   ├── promo/                          # Executive pitch film (1080p MP4, SRT captions, 1920x1080 thumbnail)
     │   ├── app.css                         # 3D Platinum Ash & Anodized Navy UI stylesheet
     │   ├── twin3d.js                       # Three.js 3D Texas City World, Trucks, Drivers & Hover HUD
     │   ├── ai_copilot.js                   # Grounded Seam AI Copilot & dynamic Chart.js engine
@@ -215,6 +230,7 @@ flowchart LR
 
 ### Dedicated Executive Reports (`docs/`)
 
+* 🎬 **[Executive Pitch Video — 57 seconds, 1080p](docs/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)** • **[1920×1080 Thumbnail](docs/promo/Seam_Logistics_Control_Tower_Thumbnail_1920x1080.png)**
 * 📘 **[How to Use This Power BI Control Tower to Grow Your Logistics Company](docs/how-to-use-this-power-bi-dashboards-to-grow-your-logistics-company.md)**
 * 📊 **[01 // Executive Command Center](docs/01_executive_command_center.md)** • **[02 // Hubs](docs/02_hub_bottleneck_capacity.md)** • **[03 // Fleet](docs/03_fleet_health_risk.md)** • **[04 // Drivers](docs/04_workforce_ai_command.md)**
 * 🎯 **[05 // Custom HTML Tooltips &amp; Drill-Through](docs/05_custom_tooltips_and_drillthrough.md)** • **[Data Audit Report](docs/data_audit_report.md)**
@@ -265,10 +281,11 @@ I partner with logistics carriers, 3PL providers, retail distributors, and e-com
 | **02 — Focused Pilot (One Region / Lane)** | Connect a sample of your order, hub, fleet, and driver data to a tailored version of this suite. | Executive diagnostic brief + working Power BI / 3D / AI prototype with verified KPIs. |
 | **03 — Enterprise Control Tower Rollout** | Production-grade data pipeline, governed Power BI model, 3D Digital Twin, AI Copilot, and team enablement. | A repeatable weekly operating rhythm that protects SLA compliance and margin. |
 
-**Ready for the next step?**
+**Ready for the next step?** Watch the **[57-second executive pitch](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4)** first, then book the walkthrough.
 
 | Channel | Link |
 | :--- | :--- |
+| 🎬 **Executive Pitch Video (57 s)** | [Watch the film](https://ryadulseam.github.io/seam-logistics-control-tower/promo/Seam_Logistics_Control_Tower_Promo_1080p.mp4) • [1920×1080 thumbnail](docs/promo/Seam_Logistics_Control_Tower_Thumbnail_1920x1080.png) |
 | 💼 **LinkedIn — Book a 15-Min Walkthrough** | [linkedin.com/in/ryadulseam-data](https://www.linkedin.com/in/ryadulseam-data) |
 | 🐙 **GitHub** | [github.com/RyadulSeam](https://github.com/RyadulSeam) |
 | 📦 **Project Repository** | [github.com/RyadulSeam/seam-logistics-control-tower](https://github.com/RyadulSeam/seam-logistics-control-tower) |
