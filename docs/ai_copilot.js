@@ -296,8 +296,8 @@ function analyzeQuery(q, data) {
     };
   }
 
-  // 9. Delay Causes
-  if (text.includes('cause') || text.includes('why') || text.includes('reason')) {
+  // 9. Delay Causes (keep hub + "and why" bottleneck questions on the hub strategy branch)
+  if (text.includes('cause') || text.includes('reason') || (text.includes('why') && !text.includes('hub') && !text.includes('bottleneck'))) {
     const top5 = causes.slice(0, 6);
     return {
       title: 'Top Delay Root Causes',
